@@ -1,0 +1,1526 @@
+<title>Faceless Five</title>
+<style>
+  :root {
+    --paper:#FAFAF7; --surface:#F1F1EB; --surface-2:#E7E8E0; --line:#D6D8CE;
+    --ink:#171916; --ink-2:#3D4139; --muted:#6E7268;
+    --accent:#14614C; --accent-2:#0E4C3C; --accent-soft:#E1EDE7;
+    --warn:#9A3E1B; --warn-soft:#F7E9E1;
+    --f-display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --f-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --f-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --shell: 1180px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:#101210; --surface:#191C18; --surface-2:#232720; --line:#30352E;
+      --ink:#E9EBE5; --ink-2:#C1C5BA; --muted:#8A8F83;
+      --accent:#52C3A0; --accent-2:#7BD6B9; --accent-soft:#16302A;
+      --warn:#E39067; --warn-soft:#33221A;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:#101210; --surface:#191C18; --surface-2:#232720; --line:#30352E;
+    --ink:#E9EBE5; --ink-2:#C1C5BA; --muted:#8A8F83;
+    --accent:#52C3A0; --accent-2:#7BD6B9; --accent-soft:#16302A;
+    --warn:#E39067; --warn-soft:#33221A;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .shell { max-width: var(--shell); margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ---------- masthead ---------- */
+  .mast { border-bottom: 2px solid var(--ink); padding: 3.5rem 0 1.75rem; }
+  .mast-kicker {
+    font-family: var(--f-mono); font-size: .7rem; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 1.25rem;
+  }
+  .mast h1 {
+    font-family: var(--f-display); font-weight: 600; font-size: clamp(2.6rem, 7vw, 4.6rem);
+    line-height: .98; letter-spacing: -.02em; margin: 0 0 1rem; text-wrap: balance;
+  }
+  .mast .standfirst {
+    font-size: clamp(1.02rem, 2vw, 1.2rem); color: var(--ink-2); max-width: 60ch; margin: 0 0 1.75rem;
+  }
+  .mast-meta {
+    display: flex; flex-wrap: wrap; gap: 0 2.5rem;
+    font-family: var(--f-mono); font-size: .72rem; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--muted);
+    border-top: 1px solid var(--line); padding-top: 1rem;
+  }
+  .mast-meta b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- layout ---------- */
+  .layout { display: grid; grid-template-columns: 210px 1fr; gap: 3.5rem; padding: 2.5rem 0 6rem; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; gap: 1.5rem; } }
+
+  nav.toc { position: sticky; top: 1.5rem; }
+  @media (max-width: 900px) {
+    nav.toc { position: static; border: 1px solid var(--line); background: var(--surface); padding: 1rem 1.25rem; }
+  }
+  nav.toc h2 {
+    font-family: var(--f-mono); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 .9rem; font-weight: 500;
+  }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .1rem; }
+  nav.toc a {
+    display: flex; gap: .6rem; text-decoration: none; color: var(--ink-2);
+    font-size: .82rem; padding: .3rem 0; border-bottom: 1px solid transparent; line-height: 1.35;
+  }
+  nav.toc a span.n { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); padding-top: .12rem; }
+  nav.toc a:hover { color: var(--accent); }
+  nav.toc a:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  main { min-width: 0; }
+
+  /* ---------- section furniture ---------- */
+  section.major { padding-top: 3.25rem; }
+  section.major:first-child { padding-top: 0; }
+  .sec-head { border-top: 2px solid var(--ink); padding-top: .8rem; margin-bottom: 1.75rem; }
+  .sec-num {
+    font-family: var(--f-mono); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--accent); display: block; margin-bottom: .5rem;
+  }
+  .sec-head h2 {
+    font-family: var(--f-display); font-weight: 600; font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+    line-height: 1.08; letter-spacing: -.015em; margin: 0; text-wrap: balance;
+  }
+  .sec-head p.dek { color: var(--muted); margin: .65rem 0 0; max-width: 68ch; font-size: .95rem; }
+
+  h3 {
+    font-family: var(--f-display); font-weight: 600; font-size: 1.28rem; line-height: 1.25;
+    margin: 2.25rem 0 .7rem; letter-spacing: -.01em; text-wrap: balance;
+  }
+  h4 {
+    font-family: var(--f-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); margin: 1.6rem 0 .6rem; font-weight: 600;
+  }
+  p { margin: 0 0 1rem; max-width: 72ch; }
+  main ul, main ol { max-width: 72ch; padding-left: 1.15rem; margin: 0 0 1.1rem; }
+  main li { margin-bottom: .38rem; }
+  strong { font-weight: 650; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  code {
+    font-family: var(--f-mono); font-size: .84em; background: var(--surface-2);
+    padding: .1em .35em; border-radius: 2px;
+  }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
+
+  /* ---------- niche header block ---------- */
+  .niche { padding-top: 3rem; }
+  .niche-head {
+    display: grid; grid-template-columns: auto 1fr; gap: 0 1.5rem;
+    border-top: 2px solid var(--accent); padding-top: 1rem; align-items: start;
+  }
+  .rank {
+    font-family: var(--f-mono); font-size: 2.6rem; font-weight: 600; line-height: .8;
+    color: var(--accent); font-variant-numeric: tabular-nums;
+  }
+  .niche-head h2 {
+    font-family: var(--f-display); font-weight: 600; font-size: clamp(1.6rem, 3.4vw, 2.15rem);
+    line-height: 1.1; margin: 0 0 .35rem; letter-spacing: -.015em; text-wrap: balance;
+  }
+  .niche-head .format {
+    font-family: var(--f-mono); font-size: .74rem; color: var(--muted);
+    letter-spacing: .04em; margin: 0;
+  }
+  .niche-head .format em { color: var(--ink-2); font-style: normal; }
+
+  /* ---------- spec grid ---------- */
+  .spec {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px; background: var(--line); border: 1px solid var(--line);
+    margin: 1.5rem 0 1.75rem;
+  }
+  .spec div { background: var(--surface); padding: .75rem .9rem; }
+  .spec dt {
+    font-family: var(--f-mono); font-size: .63rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: .3rem;
+  }
+  .spec dd {
+    margin: 0; font-family: var(--f-mono); font-size: .96rem; font-weight: 600;
+    color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.3;
+  }
+  .spec dd small { display: block; font-family: var(--f-body); font-size: .72rem; font-weight: 400; color: var(--muted); margin-top: .18rem; letter-spacing: 0; }
+
+  .lvl-low { color: var(--accent); }
+  .lvl-med { color: var(--ink); }
+  .lvl-high { color: var(--warn); }
+
+  /* ---------- idea lists ---------- */
+  .ideas { column-width: 320px; column-gap: 2.25rem; max-width: none; }
+  .ideas ol, .ideas ul { max-width: none; margin: 0; padding-left: 1.35rem; }
+  .ideas li {
+    break-inside: avoid; margin-bottom: .42rem; font-size: .9rem; line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .ideas li::marker { font-family: var(--f-mono); font-size: .74rem; color: var(--muted); }
+
+  /* ---------- tables ---------- */
+  .tw { overflow-x: auto; margin: 1.25rem 0 1.75rem; border: 1px solid var(--line); }
+  table { border-collapse: collapse; width: 100%; font-size: .86rem; min-width: 540px; }
+  th, td { padding: .6rem .8rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th {
+    font-family: var(--f-mono); font-size: .64rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600; background: var(--surface); white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface) 55%, transparent); }
+  td.num, th.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.rowlab { font-weight: 600; color: var(--ink); }
+  .score { font-family: var(--f-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ---------- callouts ---------- */
+  .note, .risk {
+    border-left: 3px solid var(--accent); background: var(--accent-soft);
+    padding: 1rem 1.15rem; margin: 1.5rem 0; max-width: 72ch;
+  }
+  .risk { border-left-color: var(--warn); background: var(--warn-soft); }
+  .note p:last-child, .risk p:last-child { margin-bottom: 0; }
+  .note .lab, .risk .lab {
+    font-family: var(--f-mono); font-size: .64rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); display: block; margin-bottom: .45rem; font-weight: 600;
+  }
+  .risk .lab { color: var(--warn); }
+
+  /* ---------- prompt blocks ---------- */
+  .prompt {
+    font-family: var(--f-mono); font-size: .8rem; line-height: 1.55;
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 1rem 1.15rem; margin: 1rem 0 1.5rem; white-space: pre-wrap;
+    overflow-x: auto; color: var(--ink-2); max-width: 72ch;
+  }
+
+  /* ---------- pipeline / timeline ---------- */
+  .pipe { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 1.5rem 0; }
+  .pipe-row { display: grid; grid-template-columns: 2.2rem 1fr 6.5rem; gap: 1rem; background: var(--surface); padding: .8rem 1rem; align-items: baseline; }
+  @media (max-width: 620px) { .pipe-row { grid-template-columns: 2.2rem 1fr; } .pipe-row .who { grid-column: 2; } }
+  .pipe-row .step { font-family: var(--f-mono); font-size: .8rem; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pipe-row .what { font-size: .9rem; }
+  .pipe-row .what b { display: block; font-size: .95rem; margin-bottom: .15rem; }
+  .pipe-row .who { font-family: var(--f-mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+  .footer {
+    border-top: 2px solid var(--ink); padding: 1.75rem 0 4rem; margin-top: 4rem;
+    font-family: var(--f-mono); font-size: .72rem; color: var(--muted); letter-spacing: .04em;
+  }
+  .footer p { max-width: 72ch; }
+</style>
+
+<header class="mast">
+  <div class="shell">
+    <p class="mast-kicker">Channel strategy &middot; Build window Aug–Dec 2026</p>
+    <h1>Faceless Five</h1>
+    <p class="standfirst">Five faceless YouTube channels ranked by what they can actually earn, built for the platform as it exists after the January 2026 enforcement wave — where the winning format is not automated, it is <em>authored</em>.</p>
+    <div class="mast-meta">
+      <span>Prepared <b>13 Aug 2026</b></span>
+      <span>Horizon <b>90–150 days</b></span>
+      <span>Currency <b>GBP</b></span>
+      <span>Face required <b>None</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<div class="layout">
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#reality"><span class="n">00</span> The 2026 Reality</a></li>
+    <li><a href="#n1"><span class="n">01</span> Software Systems</a></li>
+    <li><a href="#n2"><span class="n">02</span> UK Money</a></li>
+    <li><a href="#n3"><span class="n">03</span> Career &amp; Salary</a></li>
+    <li><a href="#n4"><span class="n">04</span> Business Teardowns</a></li>
+    <li><a href="#n5"><span class="n">05</span> Infrastructure</a></li>
+    <li><a href="#production"><span class="n">06</span> Production Workflow</a></li>
+    <li><a href="#stack"><span class="n">07</span> Tool Stack</a></li>
+    <li><a href="#automation"><span class="n">08</span> Automation Pipeline</a></li>
+    <li><a href="#money"><span class="n">09</span> Monetisation</a></li>
+    <li><a href="#calendar"><span class="n">10</span> 90-Day Calendar</a></li>
+    <li><a href="#risk"><span class="n">11</span> Risk Analysis</a></li>
+    <li><a href="#ranking"><span class="n">12</span> Ranking</a></li>
+    <li><a href="#launch"><span class="n">13</span> Launch Plan</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section class="major" id="reality">
+  <div class="sec-head">
+    <span class="sec-num">00 / Before you pick</span>
+    <h2>The rule that changed everything in January</h2>
+    <p class="dek">Read this before the channel ideas. It disqualifies about 80% of the faceless advice currently circulating, and it is the reason these five picks look the way they do.</p>
+  </div>
+
+  <p>In 2026 YouTube renamed its <em>repetitious content</em> guideline to <strong>inauthentic content</strong> and widened the scope from spam detection to any channel built on templates, recycled clips, narration-over-slideshow, or scripts read verbatim from an external source. January 2026 brought the largest mass termination of AI-driven channels in the platform's history. The channels that went down shared a signature: synthetic voice, stock slideshow, templated script, upload cadence built around volume.</p>
+
+  <p>What survived is the important part. <strong>Faceless is not the problem and AI is not the problem.</strong> AI-assisted and even fully AI-generated video remains eligible for the Partner Program, provided the video offers original value, is not mass-produced, and you toggle the altered-or-synthetic-content disclosure where it applies. Channels with original scripts, real curation and a consistent editorial voice were never at risk.</p>
+
+  <div class="note">
+    <span class="lab">The standard to build against</span>
+    <p>Every video must contain at least one thing that could not have been produced by feeding a URL into a pipeline: original analysis, first-hand testing, a dataset you assembled, a screen recording of you actually doing the thing, or a synthesis nobody has published. Call this the <strong>authored faceless</strong> standard. If a video fails it, do not upload it — not for policy reasons alone, but because it will not retain viewers either.</p>
+  </div>
+
+  <p>This filters the niche list hard. It rules out fact-compilation channels, Reddit-story readers, "top 10" stock-footage montages, quote channels, and anything whose entire input is a scrape. It favours formats where <strong>original footage is a by-product of the work itself</strong> — screen recordings, custom charts built from real data, tests you ran. Three of the five picks below are structurally incapable of tripping the policy, which is a large part of why they rank where they do.</p>
+
+  <h4>How these five were selected</h4>
+  <p>Filtered on nine things, in this order: policy durability under the 2026 rules, advertiser CPM, affiliate depth (recurring beats one-off), evergreen search demand, beginner feasibility with no on-camera presence, speed to first revenue, defensibility against copycats, sponsorship appetite in the category, and whether the format survives being produced twice a week for a year.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>#</th><th>Channel concept</th><th class="num">CPM range</th><th class="num">Realistic RPM</th><th>Competition</th><th class="num">12-mo income</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="rowlab">Software Systems for Small Business</td><td class="num">$22–45</td><td class="num">$9–18</td><td class="lvl-med">Medium</td><td class="num">£4k–12k/mo</td></tr>
+        <tr><td class="num">2</td><td class="rowlab">UK Personal Finance &amp; Investing</td><td class="num">$14–28</td><td class="num">$6–14</td><td class="lvl-high">Med–High</td><td class="num">£3k–9k/mo</td></tr>
+        <tr><td class="num">3</td><td class="rowlab">Career &amp; Salary Engineering</td><td class="num">$12–22</td><td class="num">$5–10</td><td class="lvl-low">Low–Med</td><td class="num">£2.5k–7k/mo</td></tr>
+        <tr><td class="num">4</td><td class="rowlab">Business Teardowns</td><td class="num">$10–20</td><td class="num">$5–11</td><td class="lvl-high">High</td><td class="num">£2k–8k/mo</td></tr>
+        <tr><td class="num">5</td><td class="rowlab">Infrastructure Explained</td><td class="num">$8–16</td><td class="num">$4–9</td><td class="lvl-med">Medium</td><td class="num">£1.5k–6k/mo</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="font-size:.85rem;color:var(--muted)">CPM is what advertisers bid; RPM is what actually lands in your account after YouTube's 45% cut, unsold inventory and non-monetised views. Assume roughly 40–50% of CPM reaches you. Every figure here assumes a majority US/UK/CA/AU audience — identical content served to India, Brazil or Southeast Asia earns 3–5× less.</p>
+</section>
+
+<!-- ============ NICHE 1 ============ -->
+<section class="niche" id="n1">
+  <div class="niche-head">
+    <div class="rank">01</div>
+    <div>
+      <h2>Software Systems for Small Business</h2>
+      <p class="format">Screen-recorded tool teardowns &amp; workflow builds &middot; <em>working name: The Ops Desk</em></p>
+    </div>
+  </div>
+
+  <p>You record your screen while genuinely building something — a CRM, an automation, a client onboarding flow — narrate the decisions, and show the result working. No face, no stock footage, no B-roll. The screen <em>is</em> the footage.</p>
+
+  <h3>Opportunity analysis</h3>
+
+  <dl class="spec">
+    <div><dt>Advertiser CPM</dt><dd>$22–45</dd></div>
+    <div><dt>Realistic RPM</dt><dd>$9–18</dd></div>
+    <div><dt>Competition</dt><dd class="lvl-med">Medium<small>Low on workflow &amp; integration queries</small></dd></div>
+    <div><dt>Search demand</dt><dd>2–6M<small>Monthly, English, full cluster</small></dd></div>
+    <div><dt>Time to YPP</dt><dd>4–7 mo</dd></div>
+    <div><dt>12-mo income</dt><dd>£4k–12k<small>Per month, 30–60k subs</small></dd></div>
+  </dl>
+
+  <h4>Why this niche is profitable</h4>
+  <p>Three compounding reasons. First, B2B SaaS is the densest advertiser auction on YouTube — the companies bidding against your inventory have customer lifetime values in the thousands, so they can afford $40 CPMs. Second, and much more important, <strong>SaaS affiliate programmes pay 20–30% recurring, frequently for the lifetime of the customer</strong>. One video that sends 40 signups to a £99/month tool at 25% recurring is £990/month in perpetuity from a single upload — an economic model Amazon's 3% one-off commission cannot approach. Third, the viewer is a business with a budget and a live problem, not a consumer browsing.</p>
+
+  <p>The policy angle matters as much as the money. A screen recording of you configuring software is original footage by construction. There is no scraped source, no stock library, no template. This channel cannot plausibly be flagged as mass-produced, which removes the single largest existential risk facing faceless channels right now.</p>
+
+  <h4>Target audience</h4>
+  <p>Solo founders, agency owners, operations and marketing managers at 2–50 person companies. Ages 28–48, skewed male but not heavily, concentrated in the US, UK, Canada and Australia. They hold or influence a company card. They search at the moment of a purchasing decision, which is the highest-intent traffic on the platform.</p>
+
+  <h4>Monetisation beyond AdSense</h4>
+  <ul>
+    <li><strong>Recurring SaaS affiliate</strong> — the core engine. Target 15–25 programmes, prioritising recurring over one-off. Realistically 3–6× your AdSense by month 12.</li>
+    <li><strong>Direct sponsorships</strong> — B2B software pays £40–80 per 1,000 views for an integrated 60-second read, roughly double consumer rates.</li>
+    <li><strong>Template and system sales</strong> — the exact Notion/Airtable/Make build from the video, £29–149. Highest-converting digital product category in this niche because the video is the demo.</li>
+    <li><strong>Done-for-you setup</strong> — £750–3,000 per engagement. Fastest path to revenue before YPP; you can be earning in week three.</li>
+    <li><strong>Cohort course</strong> — £299–999, once you have 15k subscribers and a proven system.</li>
+  </ul>
+
+  <h4>Estimated income after 12 months</h4>
+  <p>At 40k subscribers and ~350k monthly views: AdSense £1,100–2,400, affiliate £2,000–6,500, sponsorship £800–2,000, products £500–2,000. <strong>Realistic total £4,000–12,000/month.</strong> Pessimistic floor if growth stalls at 12k subs: £1,200–1,800/month, still mostly affiliate.</p>
+
+  <h3>Content strategy</h3>
+
+  <h4>30 viral video ideas</h4>
+  <div class="ideas"><ol>
+    <li>I rebuilt a £2M agency's entire back office in six hours — here's the stack</li>
+    <li>The £47/month software stack that replaced a four-person ops team</li>
+    <li>I audited 50 small-business tool stacks. They all made the same three mistakes.</li>
+    <li>Why 90% of small businesses pay for software they open twice a year</li>
+    <li>HubSpot vs the £30 stack that does the same job</li>
+    <li>The Notion setup that runs a 12-person company</li>
+    <li>I automated an entire client onboarding process. Zero code.</li>
+    <li>Your CRM is the wrong tool. Here's what you actually need.</li>
+    <li>Airtable vs Notion vs a spreadsheet: the honest test with real company data</li>
+    <li>The Zapier alternative that cut my automation bill by 80%</li>
+    <li>I let AI run my inbox for 30 days</li>
+    <li>The invoicing setup that got a business paid 22 days faster</li>
+    <li>Every AI tool I tried this year, ranked by whether it survived a month</li>
+    <li>Building a client portal for £0</li>
+    <li>Why your team quietly hates the software you bought</li>
+    <li>The exact stack a solo founder needs to reach £100k</li>
+    <li>I migrated a company off Google Workspace. Here's what broke.</li>
+    <li>The £12,000 software mistake almost every agency makes</li>
+    <li>Slack is costing you more than you think — the real maths</li>
+    <li>I built a lead-generation machine with three tools and no developer</li>
+    <li>Testing eight AI note-takers on the same meeting</li>
+    <li>The spreadsheet that replaced our project management tool</li>
+    <li>How to replace your bookkeeper with a system (and when not to)</li>
+    <li>The automation that saved 11 hours a week — built live, start to finish</li>
+    <li>Why every all-in-one platform eventually fails</li>
+    <li>I gave five AI agents the same business task. One finished.</li>
+    <li>The onboarding flow that cut churn by a third</li>
+    <li>Reverse-engineering a £10M company's tech stack from public data</li>
+    <li>Stop paying for Calendly. Do this instead.</li>
+    <li>The 20-minute weekly review that runs an entire business</li>
+  </ol></div>
+
+  <h4>10 evergreen video ideas</h4>
+  <div class="ideas"><ol>
+    <li>How to choose business software without wasting money — a decision framework</li>
+    <li>CRM setup from scratch: the complete walkthrough</li>
+    <li>Zapier and Make fundamentals for people who don't code</li>
+    <li>Notion for business: full build from empty workspace to running company</li>
+    <li>The 12 business processes worth automating first, in order</li>
+    <li>How to write an SOP your team will actually follow</li>
+    <li>Client onboarding: the complete system, template included</li>
+    <li>Invoicing, chasing and cashflow tracking end to end</li>
+    <li>GDPR and data handling when choosing tools — the practical version</li>
+    <li>How to migrate platforms without losing data or downtime</li>
+  </ol></div>
+
+  <h4>10 Shorts ideas</h4>
+  <div class="ideas"><ol>
+    <li>This one Airtable formula replaces an entire weekly report</li>
+    <li>The free alternative to the tool you're paying £80/month for</li>
+    <li>Auto-file every invoice in 15 seconds</li>
+    <li>The hidden setting that makes Notion three times faster</li>
+    <li>Stop doing this in Excel</li>
+    <li>The cheapest way to take card payments in the UK</li>
+    <li>One shortcut that saves an hour a week</li>
+    <li>Your Zapier bill is high because of this one trigger</li>
+    <li>The follow-up email template with a 60% reply rate</li>
+    <li>Three subscriptions I'd cancel today</li>
+  </ol></div>
+
+  <dl class="spec">
+    <div><dt>Best length</dt><dd>10–16 min<small>Tutorials 14–22 min</small></dd></div>
+    <div><dt>Upload frequency</dt><dd>2 long + 3 Shorts<small>Per week</small></dd></div>
+    <div><dt>Schedule</dt><dd>Tue &amp; Sat<small>16:00 UK — catches US morning</small></dd></div>
+    <div><dt>Shorts</dt><dd>Mon/Wed/Fri<small>12:00 UK</small></dd></div>
+  </dl>
+</section>
+
+<!-- ============ NICHE 2 ============ -->
+<section class="niche" id="n2">
+  <div class="niche-head">
+    <div class="rank">02</div>
+    <div>
+      <h2>UK Personal Finance &amp; Investing</h2>
+      <p class="format">Charts, screen-recorded spreadsheets, calculators &middot; <em>working name: Money Mechanics</em></p>
+    </div>
+  </div>
+
+  <p>Narrated financial explainers built on spreadsheets and charts you construct on screen, aimed specifically at UK earners aged 25–45. The geographic specificity is the entire strategy.</p>
+
+  <h3>Opportunity analysis</h3>
+
+  <dl class="spec">
+    <div><dt>Advertiser CPM</dt><dd>$14–28</dd></div>
+    <div><dt>Realistic RPM</dt><dd>$6–14</dd></div>
+    <div><dt>Competition</dt><dd class="lvl-high">Med–High<small>Low on UK-specific mechanics</small></dd></div>
+    <div><dt>Search demand</dt><dd>3–8M<small>Monthly, UK cluster</small></dd></div>
+    <div><dt>Time to YPP</dt><dd>3–6 mo</dd></div>
+    <div><dt>12-mo income</dt><dd>£3k–9k<small>Per month, 40–80k subs</small></dd></div>
+  </dl>
+
+  <h4>Why this niche is profitable</h4>
+  <p>Finance is the highest-CPM category on YouTube at $15–45, and UK finance advertisers — banks, brokers, insurers, mortgage brokers — bid hard because a single acquired customer is worth hundreds of pounds. The strategic opening is that <strong>UK finance YouTube is chronically under-served relative to demand</strong>. The vast majority of finance content is American and structurally inapplicable: a Roth IRA is not an ISA, a 401(k) is not a workplace pension, US student loans behave nothing like Plan 2 or Plan 5. Millions of UK searchers each month land on advice that does not apply to them. That gap is the channel.</p>
+
+  <p>It is also unusually cheap to produce. A spreadsheet, a chart, and a clear voice. No stock footage, no animation budget, and the calculations you build on screen are original work by definition.</p>
+
+  <h4>Target audience</h4>
+  <p>UK residents aged 25–45 earning £30–80k. First home, first pension, first ISA, the £100k tax trap, whether to overpay the mortgage. High trust requirement, high lifetime value, and they return to the channel repeatedly as their situation changes — which is why retention and subscriber loyalty here beat almost every other niche.</p>
+
+  <h4>Monetisation beyond AdSense</h4>
+  <ul>
+    <li><strong>Broker and platform referrals</strong> — Trading 212, InvestEngine, Freetrade, Hargreaves Lansdown and similar pay £10–60 per funded account. Must be an FCA-approved affiliate arrangement; see the risk note below.</li>
+    <li><strong>Bank switch and cashback offers</strong> — genuinely high-converting because the viewer gets £100–200 for two minutes of work.</li>
+    <li><strong>Mortgage broker lead generation</strong> — the highest-value referral in the category at £150–400 per completed introduction.</li>
+    <li><strong>Spreadsheet and calculator products</strong> — budget planners, pension modellers, FIRE calculators at £15–45. Very high conversion because the video is the demo.</li>
+    <li><strong>Newsletter</strong> — a UK money newsletter monetises at £25–60 CPM through Beehiiv's ad network, often out-earning the channel's AdSense by month 18.</li>
+    <li><strong>Paid community</strong> — £8–15/month, strong retention in finance.</li>
+  </ul>
+
+  <div class="risk">
+    <span class="lab">Regulatory — read before you publish</span>
+    <p>UK financial promotion rules are enforced by the FCA and they are not optional. Stay on the education side of the line: explain how products work, never recommend a specific product to a specific person, never imply a return, and never present yourself as an adviser. Put a clear "this is education, not financial advice — seek regulated advice for your circumstances" disclaimer in every description and say it aloud in high-stakes videos. Affiliate links to regulated products must be disclosed on-screen and in the description. If you are unsure whether a video crosses into regulated advice, it does — rewrite it.</p>
+  </div>
+
+  <h4>Estimated income after 12 months</h4>
+  <p>At 55k subscribers and ~500k monthly views: AdSense £1,300–3,000, affiliate and referrals £1,000–3,500, products £400–1,500, newsletter £300–1,200. <strong>Realistic total £3,000–9,000/month.</strong></p>
+
+  <h3>Content strategy</h3>
+
+  <h4>30 viral video ideas</h4>
+  <div class="ideas"><ol>
+    <li>The £20,000 ISA mistake almost everyone makes</li>
+    <li>I tracked every penny for 12 months. Here's where it actually went.</li>
+    <li>Your pension is worth less than you think — the fee maths</li>
+    <li>The salary where UK tax becomes genuinely absurd</li>
+    <li>Stocks &amp; Shares ISA vs Cash ISA: the honest 10-year comparison</li>
+    <li>I compared every UK investment platform on fees. The winner surprised me.</li>
+    <li>Renting vs buying in 2026 — the actual numbers, not the vibes</li>
+    <li>The Lifetime ISA trap nobody warns you about</li>
+    <li>How much you actually need to retire in the UK, by age</li>
+    <li>I put £1,000 into five UK platforms. Six months later.</li>
+    <li>Why Premium Bonds are a worse deal than they look</li>
+    <li>The student loan you should never, ever overpay</li>
+    <li>Salary sacrifice: the most underused pay rise in Britain</li>
+    <li>What £50k a year actually feels like after tax, rent and bills</li>
+    <li>I read a workplace pension's full documentation so you don't have to</li>
+    <li>The £3,000 a year most UK households leave on the table</li>
+    <li>Council tax bands are wrong more often than you'd think — how to check yours</li>
+    <li>Index funds vs your fund manager: 20 years of UK data</li>
+    <li>The mortgage overpayment maths nobody shows you</li>
+    <li>I switched banks six times in a year. Here's what I made.</li>
+    <li>Marriage allowance, child benefit charge, and the traps between them</li>
+    <li>How the 60% tax trap works — and how to climb out</li>
+    <li>Everything wrong with UK money advice on TikTok</li>
+    <li>Emergency fund: how big is actually right for a UK household</li>
+    <li>I modelled retiring at 45. Here's exactly what it takes.</li>
+    <li>The truth about buy-to-let in 2026</li>
+    <li>Can you hold crypto in an ISA? What's actually allowed.</li>
+    <li>Your first £10,000 — exactly where it should go, in order</li>
+    <li>Why "just buy the S&amp;P 500" is incomplete advice for Brits</li>
+    <li>The pension you forgot about — how to track it down</li>
+  </ol></div>
+
+  <h4>10 evergreen video ideas</h4>
+  <div class="ideas"><ol>
+    <li>ISAs explained completely — every type, every rule</li>
+    <li>UK pensions from scratch: workplace, SIPP, state</li>
+    <li>How UK income tax actually works, band by band</li>
+    <li>Index funds and ETFs for complete beginners</li>
+    <li>First-time buyer: the entire process, offer to keys</li>
+    <li>A budgeting system that survives real life</li>
+    <li>UK credit scores: what genuinely moves the number</li>
+    <li>Emergency funds and sinking funds, set up properly</li>
+    <li>How to choose an investment platform</li>
+    <li>Self-employed tax basics and the Self Assessment</li>
+  </ol></div>
+
+  <h4>10 Shorts ideas</h4>
+  <div class="ideas"><ol>
+    <li>Check this one line on your payslip right now</li>
+    <li>The ISA deadline nobody remembers until it's too late</li>
+    <li>£200 for ten minutes of work: bank switching explained</li>
+    <li>This fee is eating a third of your pension</li>
+    <li>The tax code letter that means you're overpaying</li>
+    <li>Three things to do the day you get a pay rise</li>
+    <li>Why your savings account is losing you money</li>
+    <li>The 50/30/20 rule doesn't work in the UK. Do this.</li>
+    <li>How to claim back the tax you didn't know you paid</li>
+    <li>One number that tells you if you can afford the house</li>
+  </ol></div>
+
+  <dl class="spec">
+    <div><dt>Best length</dt><dd>8–14 min<small>Deep dives 18–25 min</small></dd></div>
+    <div><dt>Upload frequency</dt><dd>2 long + 4 Shorts<small>Per week</small></dd></div>
+    <div><dt>Schedule</dt><dd>Wed &amp; Sun<small>18:00 UK</small></dd></div>
+    <div><dt>Shorts</dt><dd>Mon–Thu<small>07:30 UK — commute window</small></dd></div>
+  </dl>
+</section>
+
+<!-- ============ NICHE 3 ============ -->
+<section class="niche" id="n3">
+  <div class="niche-head">
+    <div class="rank">03</div>
+    <div>
+      <h2>Career &amp; Salary Engineering</h2>
+      <p class="format">Data-led career breakdowns &middot; <em>working name: The Salary Ladder</em></p>
+    </div>
+  </div>
+
+  <p>What specific jobs actually pay, how people break into them, and what the progression really looks like — built on salary datasets, job-posting scrapes and real interview processes rather than opinion.</p>
+
+  <h3>Opportunity analysis</h3>
+
+  <dl class="spec">
+    <div><dt>Advertiser CPM</dt><dd>$12–22</dd></div>
+    <div><dt>Realistic RPM</dt><dd>$5–10</dd></div>
+    <div><dt>Competition</dt><dd class="lvl-low">Low–Med<small>Very low per specific role</small></dd></div>
+    <div><dt>Search demand</dt><dd>4–9M<small>Monthly, all roles</small></dd></div>
+    <div><dt>Time to YPP</dt><dd>3–5 mo</dd></div>
+    <div><dt>12-mo income</dt><dd>£2.5k–7k<small>Per month, 50–90k subs</small></dd></div>
+  </dl>
+
+  <h4>Why this niche is profitable</h4>
+  <p>Career content sits next to education, recruitment and training advertisers, all of which bid well. But the real advantage is <strong>the shape of the demand curve</strong>: "how much does a [role] earn" and "how to become a [role]" are near-infinite long-tail queries, each with modest but perfectly steady volume and almost no dedicated competition. You are not fighting for one keyword; you are farming three hundred of them. Rankings hold for years because the questions never change.</p>
+
+  <p>It is also the easiest of the five to produce well. Salary data is public, job postings are public, and the original value comes from assembling and interpreting them — which is precisely the kind of work the inauthentic-content policy is designed to protect.</p>
+
+  <h4>Target audience</h4>
+  <p>18–35, students, career-changers and early-career professionals in the US, UK and Canada. Extremely high intent, very high trust transfer to digital products, and they convert on anything that shortens the path to a job offer.</p>
+
+  <h4>Monetisation beyond AdSense</h4>
+  <ul>
+    <li><strong>Own digital products</strong> — the strongest lever here. CV templates, interview question banks, salary negotiation scripts at £19–79. Career audiences buy these at unusually high rates because the ROI is a job.</li>
+    <li><strong>Course and certification affiliates</strong> — Coursera, Google Certificates, CompTIA, bootcamps. Commissions £20–400 per enrolment.</li>
+    <li><strong>CV and job-search tool affiliates</strong> — recurring subscriptions, 20–30%.</li>
+    <li><strong>Recruiter and job-board sponsorships</strong> — companies pay to reach qualified candidates directly.</li>
+    <li><strong>Cohort interview-prep programme</strong> — £199–599, viable from ~20k subscribers.</li>
+    <li><strong>Newsletter</strong> — job-market analysis monetises well and builds an owned audience.</li>
+  </ul>
+
+  <h4>Estimated income after 12 months</h4>
+  <p>At 65k subscribers and ~600k monthly views: AdSense £1,300–2,600, products £700–2,500, affiliate £400–1,400, sponsorship £300–1,000. <strong>Realistic total £2,500–7,000/month.</strong></p>
+
+  <h3>Content strategy</h3>
+
+  <h4>30 viral video ideas</h4>
+  <div class="ideas"><ol>
+    <li>I analysed 10,000 job postings. Here's what employers actually want.</li>
+    <li>The £90k job nobody applies for because the title is boring</li>
+    <li>Six-figure careers that don't need a degree — with the actual data</li>
+    <li>I applied to 100 jobs with two different CVs. The gap was enormous.</li>
+    <li>What every level at a big tech company really pays</li>
+    <li>The interview question that costs people the offer</li>
+    <li>Why your CV is rejected in seven seconds</li>
+    <li>The career path with the best pay-to-difficulty ratio in Britain</li>
+    <li>I asked 50 hiring managers the same question</li>
+    <li>Degrees ranked by what graduates actually earn ten years out</li>
+    <li>The trade jobs quietly out-earning graduate careers</li>
+    <li>How to negotiate £10,000 more in one conversation</li>
+    <li>The job market lied to you about AI. Here's the real data.</li>
+    <li>What a data analyst actually does all day</li>
+    <li>I tracked one person's salary across 12 years and four jobs</li>
+    <li>The certifications worth the money — and the ones that aren't</li>
+    <li>Why switching jobs pays more than any promotion</li>
+    <li>The most underrated career in the NHS</li>
+    <li>Remote jobs that genuinely pay well in 2026</li>
+    <li>What happens to your application after you press submit</li>
+    <li>The two-year plan to go from zero to a £50k role</li>
+    <li>Why nobody gets promoted for doing their job well</li>
+    <li>Reading a real job description line by line — what it actually means</li>
+    <li>The LinkedIn advice that's actively hurting you</li>
+    <li>I compared bootcamps by graduate outcomes. Most were awful.</li>
+    <li>The recruiter script that gets you a callback</li>
+    <li>Career changes that work after 35 — and the ones that don't</li>
+    <li>How much freelancers in this field really make</li>
+    <li>The skill on every job posting that nobody teaches</li>
+    <li>What to do in the first 90 days of a new job</li>
+  </ol></div>
+
+  <h4>10 evergreen video ideas</h4>
+  <div class="ideas"><ol>
+    <li>How to write a CV that passes automated screening</li>
+    <li>Salary negotiation: the complete script and framework</li>
+    <li>How to answer the ten most common interview questions</li>
+    <li>Building a portfolio when you have no experience</li>
+    <li>How to switch careers without taking a pay cut</li>
+    <li>LinkedIn set up properly, section by section</li>
+    <li>How to read a job description and decide whether to apply</li>
+    <li>Reference checks, notice periods and offer letters explained</li>
+    <li>How to get promoted: the mechanics most people miss</li>
+    <li>Choosing a career path: a decision framework, not a personality quiz</li>
+  </ol></div>
+
+  <h4>10 Shorts ideas</h4>
+  <div class="ideas"><ol>
+    <li>Never say this when they ask about salary</li>
+    <li>The one line that belongs at the top of every CV</li>
+    <li>This job pays £70k and you've never heard of it</li>
+    <li>Answer "tell me about yourself" in 30 seconds</li>
+    <li>The email that restarts a dead application</li>
+    <li>Why you were rejected in under ten seconds</li>
+    <li>Ask this at the end of every interview</li>
+    <li>Three words to delete from your CV today</li>
+    <li>The counter-offer trap</li>
+    <li>How to explain a career gap</li>
+  </ol></div>
+
+  <dl class="spec">
+    <div><dt>Best length</dt><dd>7–12 min<small>Data deep-dives 15–20 min</small></dd></div>
+    <div><dt>Upload frequency</dt><dd>2–3 long + 5 Shorts<small>Per week</small></dd></div>
+    <div><dt>Schedule</dt><dd>Mon &amp; Thu<small>17:00 UK</small></dd></div>
+    <div><dt>Shorts</dt><dd>Daily<small>Weekdays, 08:00 UK</small></dd></div>
+  </dl>
+</section>
+
+<!-- ============ NICHE 4 ============ -->
+<section class="niche" id="n4">
+  <div class="niche-head">
+    <div class="rank">04</div>
+    <div>
+      <h2>Business Teardowns</h2>
+      <p class="format">Narrated documentary &middot; archival, charts, licensed b-roll &middot; <em>working name: Margin Call</em></p>
+    </div>
+  </div>
+
+  <p>Fifteen-to-twenty-five minute documentary breakdowns of companies, business models and corporate collapses. The <em>MagnatesMedia</em> and <em>Company Man</em> lineage — the format with the highest viral ceiling of the five and the highest production cost.</p>
+
+  <h3>Opportunity analysis</h3>
+
+  <dl class="spec">
+    <div><dt>Advertiser CPM</dt><dd>$10–20</dd></div>
+    <div><dt>Realistic RPM</dt><dd>$5–11</dd></div>
+    <div><dt>Competition</dt><dd class="lvl-high">High<small>Crowded, but quality-gated</small></dd></div>
+    <div><dt>Search demand</dt><dd>Browse-led<small>Suggested feed, not search</small></dd></div>
+    <div><dt>Time to YPP</dt><dd>5–9 mo</dd></div>
+    <div><dt>12-mo income</dt><dd>£2k–8k<small>Highest variance of the five</small></dd></div>
+  </dl>
+
+  <h4>Why this niche is profitable</h4>
+  <p>Two reasons, and neither is AdSense. First, <strong>this format commands the best sponsorship rates on YouTube</strong> — the audience is affluent, attentive and sits through 18-minute videos, so advertisers treat it like premium inventory. Established channels charge £2,500–15,000 per integration. Second, the retention profile drives the suggested-feed algorithm harder than any other format, meaning a single video can do 3–5 million views and reset the channel's trajectory overnight.</p>
+
+  <p>The trade-off is honest: this is the hardest of the five to make. A good teardown takes 15–25 hours of research, scripting and editing. It resists automation almost completely, which is exactly why it stays defensible — and why it ranks fourth rather than first for someone building over a 3–5 month window.</p>
+
+  <h4>Target audience</h4>
+  <p>22–45, business-curious rather than business-employed, global English-speaking with a strong US/UK core. Watches for entertainment as much as information, which is why narrative craft matters more here than SEO.</p>
+
+  <h4>Monetisation beyond AdSense</h4>
+  <ul>
+    <li><strong>Direct sponsorship</strong> — the primary revenue line, not a supplement. £40–90 per 1,000 views for a well-integrated read.</li>
+    <li><strong>Channel memberships and Patreon</strong> — documentary audiences fund creators at unusually high rates; £3–5/month tiers with early access.</li>
+    <li><strong>Licensing and syndication</strong> — Nebula, CuriosityStream-style platforms pay for library rights.</li>
+    <li><strong>Book or long-form product</strong> — the natural extension once you have an authorial voice.</li>
+    <li><strong>Affiliate</strong> — weak. Business books and Brilliant-style education platforms, little more. Do not build the model on this.</li>
+  </ul>
+
+  <h4>Estimated income after 12 months</h4>
+  <p>At 45k subscribers and ~700k monthly views: AdSense £1,500–3,500, sponsorship £1,000–4,000, memberships £300–1,200. <strong>Realistic total £2,000–8,000/month</strong>, but with the widest spread of any pick — one breakout video can triple it, and a quiet quarter can halve it.</p>
+
+  <h3>Content strategy</h3>
+
+  <h4>30 viral video ideas</h4>
+  <div class="ideas"><ol>
+    <li>The company that made £4bn selling something nobody asked for</li>
+    <li>How Greggs beat every fast-food chain in Britain</li>
+    <li>The retail empire that collapsed in eleven months</li>
+    <li>Why every airline uses the same seat trick</li>
+    <li>The business model behind free apps that isn't advertising</li>
+    <li>How one decision destroyed a £2bn company</li>
+    <li>The founder who sold too early — and what happened next</li>
+    <li>Nine things supermarkets do that you've never noticed</li>
+    <li>The strangest profitable business in Britain</li>
+    <li>How Costco makes money losing money on everything</li>
+    <li>The £1 shop economics that shouldn't work</li>
+    <li>Netflix's business model is quietly changing again</li>
+    <li>The company that owns the brands you think are rivals</li>
+    <li>How Ryanair actually makes its money</li>
+    <li>The pyramid scheme that stayed legal for 40 years</li>
+    <li>Why gyms are designed for you not to turn up</li>
+    <li>The rebrand that cost £100m and changed nothing</li>
+    <li>How a single lawsuit ended an entire industry</li>
+    <li>The company that survived by doing the opposite of everyone else</li>
+    <li>Why luxury brands destroy unsold stock</li>
+    <li>The subscription quietly built into your car</li>
+    <li>How a family business beat three multinationals</li>
+    <li>The acquisition that killed the company that made it</li>
+    <li>Why football clubs lose money deliberately</li>
+    <li>The counterfeit industry hiding in plain sight</li>
+    <li>The startup that burned £500m and shipped nothing</li>
+    <li>Why every British high street now looks identical</li>
+    <li>The insurance loophole that built a billion-pound company</li>
+    <li>How a 200-year-old company outlasted every rival</li>
+    <li>The price you pay that isn't the price on the label</li>
+  </ol></div>
+
+  <h4>10 evergreen video ideas</h4>
+  <div class="ideas"><ol>
+    <li>The twelve business models that explain almost every company</li>
+    <li>Unit economics explained with real numbers</li>
+    <li>How companies actually go bankrupt, step by step</li>
+    <li>How to read a company's annual accounts</li>
+    <li>Why most acquisitions destroy value</li>
+    <li>Pricing strategy: how firms decide what to charge</li>
+    <li>How venture capital works, and who it works for</li>
+    <li>Economic moats: why some companies cannot be beaten</li>
+    <li>How franchising works on both sides of the deal</li>
+    <li>Supply chains explained end to end</li>
+  </ol></div>
+
+  <h4>10 Shorts ideas</h4>
+  <div class="ideas"><ol>
+    <li>Why this shelf costs the brand £40,000 a year</li>
+    <li>The reason your receipt is that long</li>
+    <li>This company owns 14 brands you thought competed</li>
+    <li>Why cinemas make nothing on tickets</li>
+    <li>The 30-second version of how Amazon actually earns</li>
+    <li>Why the small size is never the best value</li>
+    <li>This logo change cost more than a house</li>
+    <li>The trick behind every "closing down" sale</li>
+    <li>Why airlines overbook on purpose</li>
+    <li>The most profitable item in every supermarket</li>
+  </ol></div>
+
+  <dl class="spec">
+    <div><dt>Best length</dt><dd>15–25 min<small>Retention holds past 20</small></dd></div>
+    <div><dt>Upload frequency</dt><dd>1 long + 3 Shorts<small>Per week; 2/mo is acceptable</small></dd></div>
+    <div><dt>Schedule</dt><dd>Saturday<small>15:00 UK</small></dd></div>
+    <div><dt>Shorts</dt><dd>Tue/Thu/Sun<small>19:00 UK</small></dd></div>
+  </dl>
+</section>
+
+<!-- ============ NICHE 5 ============ -->
+<section class="niche" id="n5">
+  <div class="niche-head">
+    <div class="rank">05</div>
+    <div>
+      <h2>Infrastructure Explained</h2>
+      <p class="format">Motion-graphic explainer &middot; maps, diagrams, animation &middot; <em>working name: Load Bearing</em></p>
+    </div>
+  </div>
+
+  <p>How the physical systems underneath modern life actually work — grids, ports, sewers, undersea cables, chip fabs, railways. Animated and diagrammatic, in the <em>Kurzgesagt</em> / <em>Practical Engineering</em> tradition but faceless and stock-assembled.</p>
+
+  <h3>Opportunity analysis</h3>
+
+  <dl class="spec">
+    <div><dt>Advertiser CPM</dt><dd>$8–16</dd></div>
+    <div><dt>Realistic RPM</dt><dd>$4–9</dd></div>
+    <div><dt>Competition</dt><dd class="lvl-med">Medium<small>Low on UK/EU-specific systems</small></dd></div>
+    <div><dt>Search demand</dt><dd>5–12M<small>Monthly, curiosity queries</small></dd></div>
+    <div><dt>Time to YPP</dt><dd>4–8 mo</dd></div>
+    <div><dt>12-mo income</dt><dd>£1.5k–6k<small>Best long-tail decay curve</small></dd></div>
+  </dl>
+
+  <h4>Why this niche is profitable</h4>
+  <p>Not through CPM — this is the weakest of the five on ad rate and by far the weakest on affiliate. It earns its place on two other axes. <strong>Evergreen decay is the best of any category on YouTube</strong>: how the electricity grid works will be the same question in 2036, so a strong library keeps paying for a decade with no maintenance. And <strong>the sponsor tier is unusually generous</strong> — Brilliant, Ground News, Incogni and the rest of the education-adjacent bracket pay £1,500–8,000 per integration and actively seek out this exact format.</p>
+
+  <p>It also has the broadest possible top of funnel. Curiosity content is not gated by profession, income or country, so viral ceilings are enormous. The cost is that a viewer worth 40p to a software channel is worth 4p here.</p>
+
+  <h4>Target audience</h4>
+  <p>18–45, globally distributed, heavily male, technically curious. Watches on TV screens more than any other niche on this list, which lifts session time and helps the suggested feed but slightly depresses click-through on links.</p>
+
+  <h4>Monetisation beyond AdSense</h4>
+  <ul>
+    <li><strong>Education-platform sponsorship</strong> — the primary non-ad line. Approach Brilliant, Ground News, NordVPN, Incogni once past 20k subscribers.</li>
+    <li><strong>Memberships</strong> — a genuinely strong fit; the audience funds explainer work reliably.</li>
+    <li><strong>Merchandise</strong> — the one niche of the five where merch actually works, because diagrams and cutaway posters are the product.</li>
+    <li><strong>Licensing to education</strong> — schools, museums and training providers license explainer animation.</li>
+    <li><strong>Affiliate</strong> — negligible. Books and a few tools. Do not plan around it.</li>
+  </ul>
+
+  <h4>Estimated income after 12 months</h4>
+  <p>At 70k subscribers and ~900k monthly views: AdSense £1,600–3,200, sponsorship £600–2,200, memberships £200–800, merch £100–500. <strong>Realistic total £1,500–6,000/month</strong>, with a library that keeps earning long after you stop uploading.</p>
+
+  <h3>Content strategy</h3>
+
+  <h4>30 viral video ideas</h4>
+  <div class="ideas"><ol>
+    <li>What actually happens after you flush</li>
+    <li>The single point of failure in the entire internet</li>
+    <li>Why Britain can't build anything anymore</li>
+    <li>The cable on the seabed carrying your bank account</li>
+    <li>How a port decides what gets unloaded first</li>
+    <li>The night the grid nearly failed and nobody noticed</li>
+    <li>The one machine that makes every chip on Earth</li>
+    <li>What's inside that green box on your street</li>
+    <li>How your parcel actually reaches you</li>
+    <li>The dam that could end a country</li>
+    <li>Why aeroplanes fly the strange routes they do</li>
+    <li>Where London's rubbish actually goes</li>
+    <li>The railway signalling system still running on 1970s hardware</li>
+    <li>What happens in a blackout, minute by minute</li>
+    <li>The shipping lane that controls the world economy</li>
+    <li>How they dig a tunnel underneath a living city</li>
+    <li>The satellite constellation you can't see</li>
+    <li>Why concrete is the climate problem nobody solves</li>
+    <li>What happens to a wind turbine when it dies</li>
+    <li>The pipeline map that isn't published</li>
+    <li>How a country runs out of electricity</li>
+    <li>The Channel Tunnel almost didn't work. Here's why.</li>
+    <li>What's actually underneath a motorway</li>
+    <li>The airport that should not exist</li>
+    <li>How much water a data centre drinks</li>
+    <li>The lock that holds up global trade</li>
+    <li>Why railways ended up with different track widths</li>
+    <li>What a nuclear plant does for the 100 years after it shuts</li>
+    <li>The bridge that taught engineers to be afraid</li>
+    <li>The 40-year-old computer still running a national system</li>
+  </ol></div>
+
+  <h4>10 evergreen video ideas</h4>
+  <div class="ideas"><ol>
+    <li>How the electricity grid works, generation to socket</li>
+    <li>How the internet physically works</li>
+    <li>How water reaches your tap</li>
+    <li>How semiconductors are made</li>
+    <li>How the shipping container changed everything</li>
+    <li>How air traffic control works</li>
+    <li>How sewage treatment works</li>
+    <li>How railways are signalled and why trains don't collide</li>
+    <li>How a city of ten million is supplied with food</li>
+    <li>How nuclear power actually works</li>
+  </ol></div>
+
+  <h4>10 Shorts ideas</h4>
+  <div class="ideas"><ol>
+    <li>This pipe is why your shower loses pressure</li>
+    <li>The reason motorway lights are orange</li>
+    <li>What that hum from the substation is</li>
+    <li>Why manhole covers are round</li>
+    <li>The busiest 30 seconds at Heathrow</li>
+    <li>How much of the internet goes through one building</li>
+    <li>Why bridges have gaps in them</li>
+    <li>The reason planes dim the lights on landing</li>
+    <li>What the numbers on a runway mean</li>
+    <li>Where your electricity was made 60 seconds ago</li>
+  </ol></div>
+
+  <dl class="spec">
+    <div><dt>Best length</dt><dd>8–14 min<small>Sweet spot for explainer retention</small></dd></div>
+    <div><dt>Upload frequency</dt><dd>1–2 long + 4 Shorts<small>Per week</small></dd></div>
+    <div><dt>Schedule</dt><dd>Fri &amp; Tue<small>17:00 UK</small></dd></div>
+    <div><dt>Shorts</dt><dd>Mon/Wed/Fri/Sun<small>20:00 UK</small></dd></div>
+  </dl>
+</section>
+
+<!-- ============ PRODUCTION ============ -->
+<section class="major" id="production">
+  <div class="sec-head">
+    <span class="sec-num">06 / Workflow</span>
+    <h2>Making the video without ever appearing in it</h2>
+    <p class="dek">The full pipeline: script, voice, visuals, edit, thumbnail, SEO. Everything below applies to all five channels; where a niche needs something different, it is called out.</p>
+  </div>
+
+  <h3>Script writing</h3>
+
+  <p>The script is where 80% of a faceless video's performance is decided, and it is the step people rush hardest. A mediocre script with beautiful visuals fails; a great script with plain visuals succeeds routinely. Budget half your production time here.</p>
+
+  <h4>Tools</h4>
+  <ul>
+    <li><strong>Claude</strong> — strongest at long-form structure, holding a consistent voice across a 2,500-word script, and reasoning about an argument's order. Best primary drafting tool.</li>
+    <li><strong>ChatGPT</strong> — good for ideation volume, hook variants and rewriting individual paragraphs. Its web browsing helps for topical research.</li>
+    <li><strong>Perplexity</strong> — research with citations you can actually verify. Use it to gather sources, not to write.</li>
+    <li><strong>Google Docs</strong> — where the script actually lives. Version history matters when you iterate hooks.</li>
+    <li><strong>Descript</strong> — if you record narration first and script second, its transcript-based editing collapses two steps into one.</li>
+  </ul>
+
+  <div class="note">
+    <span class="lab">Non-negotiable</span>
+    <p>Never publish an AI first draft. Under the inauthentic-content rules, a script generated wholesale from a model and read verbatim by a synthetic voice is precisely the pattern that gets channels terminated. Use AI for structure, alternatives and tightening — then rewrite in your own words, add the thing only you know, and verify every fact. The model drafts; you author.</p>
+  </div>
+
+  <h4>Script prompt</h4>
+  <p>Paste this with your research notes attached. Replace the bracketed fields.</p>
+
+  <div class="prompt">You are helping me structure a YouTube script for a faceless channel about [NICHE].
+My audience is [AUDIENCE DESCRIPTION] and they are watching because [SPECIFIC PROBLEM OR CURIOSITY].
+
+Topic: [TOPIC]
+Target length: [N] minutes (~[N x 150] words)
+My original angle — the thing that isn't already on YouTube: [YOUR ANGLE]
+Research notes and sources: [PASTE]
+
+Write a script that follows this structure:
+
+1. HOOK (0:00–0:15) — Open on the single most surprising fact, number or
+   claim from my research. No greeting, no channel name, no "in this video".
+   State the stakes in one sentence: what the viewer loses by not knowing this.
+2. PROMISE (0:15–0:35) — Name exactly what they will be able to do or
+   understand by the end. Be concrete.
+3. BODY — [3–5] sections. Each section: a claim, then evidence, then the
+   implication for the viewer. Put an open loop at the end of each section
+   that the next one closes.
+4. PEAK (75–85% mark) — the payoff the hook promised. This is the moment
+   most likely to be clipped, so make it self-contained.
+5. CLOSE — one sentence of synthesis, then a single specific CTA.
+
+Rules:
+- Second person. Short sentences. No filler transitions ("let's dive in",
+  "without further ado", "in today's video").
+- Every claim needs a number, a source, or a worked example.
+- Flag [B-ROLL: description] and [ON-SCREEN: text/chart] inline.
+- Mark [PATTERN INTERRUPT] every 40–60 seconds where the visual must change.
+- Read time must hit the target length at 150 words per minute.
+- Where you are uncertain about a fact, write [VERIFY] rather than asserting it.
+
+Then give me five alternative hooks for the first 15 seconds, each using a
+different mechanism: a number, a contradiction, a question, a stake, a story.</div>
+
+  <h4>Hook structure</h4>
+  <p>The first 15 seconds decide 60% of your retention. Four mechanisms that reliably work, in rough order of strength for these niches:</p>
+  <ol>
+    <li><strong>The contradicted assumption</strong> — "You've been told X. The data says the opposite." Strongest on finance and career.</li>
+    <li><strong>The specific number</strong> — "This costs the average UK household £3,142 a year." Numbers must be exact; round numbers read as invented.</li>
+    <li><strong>The stake</strong> — "Get this wrong and it costs you eleven years of retirement." Works when the consequence is personal and quantified.</li>
+    <li><strong>The cold open</strong> — start mid-story at the most dramatic moment, then rewind. Essential for teardowns and infrastructure.</li>
+  </ol>
+  <p>What kills a hook: greeting the audience, naming the channel, explaining what the video will cover in generic terms, or any sentence beginning "in this video". Cut the first 10 seconds of your first draft — the real hook is almost always underneath it.</p>
+
+  <h4>Storytelling framework</h4>
+  <p>Use <strong>Setup → Tension → Escalation → Resolution → Implication</strong>, and layer <strong>open loops</strong> on top of it. An open loop is a question you raise and deliberately do not answer for another 90 seconds. Three or four per video, staggered so one is always open, is what holds a viewer to the 60% mark. For teardowns and infrastructure, add a <strong>cold open</strong> before Setup. For finance and career, replace Tension with <strong>Cost of Inaction</strong> — what the viewer is losing right now by not knowing.</p>
+
+  <h4>Call-to-action examples</h4>
+  <p>One CTA per video, placed at the peak rather than the end, phrased as a next step rather than a request:</p>
+  <ul>
+    <li>"The spreadsheet I built for this is linked below — it's free, and it'll take you four minutes to fill in."</li>
+    <li>"If you want the next one, it's on [specific related topic] and it goes up Thursday. Subscribe and it'll find you."</li>
+    <li>"Comment with the tool you're stuck on and I'll cover the top one next month." <em>(Drives comment volume, which drives distribution.)</em></li>
+    <li>"Everything I used is in the description. The first two are free, so start there."</li>
+  </ul>
+  <p>Do not ask for likes, subscribes and comments in one breath. Split them: one implicit ask early ("if this is useful, the rest of the series is on the channel"), one explicit ask at the peak.</p>
+
+  <h3>Voice-over</h3>
+
+  <h4>AI voices</h4>
+  <ul>
+    <li><strong>ElevenLabs</strong> — still the quality leader. Use v3 models, and critically, use the <em>emotional direction</em> and audio-tag features rather than plain text-to-speech; flat TTS is the single clearest signal of a low-effort channel. From $5/mo, $22/mo for a realistic working volume. Voice cloning from 30 minutes of your own audio gives you a consistent, ownable voice without ever recording again.</li>
+    <li><strong>PlayHT / PlayAI</strong> — close second, sometimes better on British accents, and cheaper at volume. Good pronunciation controls for financial terms and place names.</li>
+    <li><strong>Microsoft Azure AI Speech</strong> — the cheapest at scale by a wide margin (roughly $16 per million characters) and the neural voices are genuinely good. Best choice once you are producing 15+ videos a month. Requires slightly more setup.</li>
+    <li><strong>OpenAI TTS</strong> — inexpensive, fast, good for Shorts where nuance matters less.</li>
+    <li><strong>Murf / WellSaid</strong> — strong for corporate and explainer registers.</li>
+  </ul>
+
+  <div class="note">
+    <span class="lab">Disclosure</span>
+    <p>If the voice is synthetic and could be mistaken for a real person, toggle the <strong>altered or synthetic content</strong> disclosure in YouTube Studio when uploading. This does not affect monetisation. Failing to disclose does.</p>
+  </div>
+
+  <h4>Human voice options</h4>
+  <p>Worth considering seriously — a human read materially outperforms AI on retention in the teardown and infrastructure formats.</p>
+  <ul>
+    <li><strong>Record yourself</strong> — cheapest and best. A £90 Samson Q2U or £110 Rode NT-USB Mini into a cupboard full of clothes is genuinely broadcast-adequate. Nobody sees your face; your voice is not your face.</li>
+    <li><strong>Fiverr Pro</strong> — £40–150 per video for a professional read, 24–48 hour turnaround.</li>
+    <li><strong>Voices.com / Voice123</strong> — £150–500 per video, higher ceiling, worth it once sponsorship revenue starts.</li>
+    <li><strong>A regular freelance narrator on retainer</strong> — £250–600/month for eight videos. This is the standard arrangement for six-figure faceless channels, and it is the single highest-leverage upgrade once you are earning.</li>
+  </ul>
+
+  <h3>Visuals</h3>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Asset type</th><th>Free</th><th>Paid</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="rowlab">Stock video</td><td>Pexels, Pixabay, Mixkit, Coverr</td><td>Storyblocks (£25/mo), Artgrid, Envato Elements, Getty</td><td>Storyblocks unlimited is the standard choice. Free libraries are heavily over-used — vary sources.</td></tr>
+        <tr><td class="rowlab">Stock photos</td><td>Unsplash, Pexels, Wikimedia Commons</td><td>Adobe Stock, Shutterstock</td><td>Wikimedia is invaluable for teardowns — check each licence individually.</td></tr>
+        <tr><td class="rowlab">Icons</td><td>Lucide, Heroicons, Tabler, Feather</td><td>Noun Project Pro (£30/yr), Streamline</td><td>Pick one set and never mix. Icon consistency is 30% of a channel's visual identity.</td></tr>
+        <tr><td class="rowlab">Motion graphics</td><td>Mixkit, HitFilm free packs</td><td>Envato Elements (£13/mo), Motion Array, MotionElements</td><td>Envato Elements is the single best value in this table.</td></tr>
+        <tr><td class="rowlab">Maps</td><td>OpenStreetMap, Natural Earth, Datawrapper, Mapbox free tier</td><td>Mapbox Studio, Esri</td><td>Essential for infrastructure. Never screen-record Google Maps into a monetised video.</td></tr>
+        <tr><td class="rowlab">Charts</td><td>Datawrapper, Flourish, Google Sheets, ONS/World Bank data</td><td>Flourish Pro, Infogram</td><td>Flourish animated bar races are the highest-engagement chart type on YouTube.</td></tr>
+        <tr><td class="rowlab">Animation</td><td>Canva, Blender, Rive free tier</td><td>After Effects (£20/mo), Jitter, Vyond, Runway</td><td>Jitter is the fastest route to professional motion for a non-designer.</td></tr>
+        <tr><td class="rowlab">Music</td><td>YouTube Audio Library, Pixabay Music, Free Music Archive</td><td>Epidemic Sound (£12/mo), Artlist, Soundstripe, Musicbed</td><td>Epidemic Sound. Its licence covers you channel-wide and prevents Content ID claims — worth the money on day one.</td></tr>
+        <tr><td class="rowlab">Sound effects</td><td>Freesound, Zapsplat, YouTube Audio Library</td><td>Epidemic Sound, Boom Library</td><td>Whooshes and subtle UI clicks on transitions measurably lift retention.</td></tr>
+        <tr><td class="rowlab">AI visuals</td><td>—</td><td>Midjourney (£8/mo), Runway, Kling, Sora, Ideogram</td><td>Use for illustrative shots you cannot source. Ideogram is best for text-in-image.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>For channel #1 the visual problem largely disappears — the screen recording is the video. For #2 and #3 you need charts, not footage. Only #4 and #5 have a real asset budget, and that is a large part of why they rank lower.</p>
+
+  <h3>Video editing</h3>
+
+  <h4>Which software</h4>
+  <ul>
+    <li><strong>CapCut</strong> — beginners, and genuinely capable. Auto-captions, free, good templates, fastest route to a finished first video. Its Shorts workflow is best-in-class. Weak on long-form colour and audio. Note that its commercial terms shift; read the current licence if you monetise.</li>
+    <li><strong>DaVinci Resolve</strong> — the correct answer for most people on this list. Free version is professional-grade, includes Fusion for motion graphics and Fairlight for audio, and it will not run out of headroom. Steeper learning curve for about a week.</li>
+    <li><strong>Premiere Pro</strong> — £20/mo. Best if you will hire editors, because the freelance market is deepest here. Auto-transcription and text-based editing are excellent for faceless narration workflows.</li>
+    <li><strong>Final Cut Pro</strong> — £299 one-off, Mac only. Fastest render and timeline performance of any option. Excellent value if you already have a Mac and plan to edit yourself for years.</li>
+    <li><strong>Canva</strong> — not a real editor, but outstanding for thumbnails, channel art, Shorts and simple animated overlays. Keep it in the stack regardless of what you edit in.</li>
+    <li><strong>Descript</strong> — edit video by editing the transcript. For narration-driven faceless content this is often faster than a conventional timeline.</li>
+  </ul>
+
+  <h4>Structuring the timeline for retention</h4>
+  <p>Retention is engineered, not hoped for. The structure below is what separates a 35% average-view-duration video from a 55% one:</p>
+  <ol>
+    <li><strong>0:00–0:15 — no title card.</strong> Open on motion or the strongest visual you have. Branded intros cost you 10–15% of the audience and buy nothing.</li>
+    <li><strong>Visual change every 3–5 seconds.</strong> Cut, zoom, pan, text pop, graphic reveal. Static shots longer than eight seconds are where viewers leave.</li>
+    <li><strong>Pattern interrupt every 40–60 seconds.</strong> A genuine change of register — a chart appears, the music shifts, a sound effect punctuates, the pace changes. Mark these in the script, not the edit.</li>
+    <li><strong>Cut every pause.</strong> Silence over 400ms goes. Aim for a 155–170 word-per-minute delivered pace.</li>
+    <li><strong>Burned-in captions throughout.</strong> Roughly 70% of Shorts and a large share of long-form is watched muted. Keep them to 2–4 words per frame, centred low.</li>
+    <li><strong>Front-load the payoff.</strong> Deliver a piece of real value inside the first 90 seconds, before the deeper explanation. Do not save everything for the end.</li>
+    <li><strong>Audio ducking.</strong> Music at −24 to −18 dB under narration, up to −12 dB in gaps. Narration normalised to −14 LUFS.</li>
+    <li><strong>End at the end.</strong> Cut hard within three seconds of the last sentence. Long outros and end screens over 15 seconds destroy your average view duration figure.</li>
+  </ol>
+
+  <h3>Thumbnail creation</h3>
+
+  <h4>Psychology</h4>
+  <p>A thumbnail's only job is to make a scrolling viewer feel an unresolved question. That is the <strong>curiosity gap</strong>: enough information to be interesting, missing enough to be unbearable. "How the grid works" is a statement. "The night the grid nearly failed" over an image of a dark city is a gap. The title and thumbnail must never say the same thing — together they should form a question the video answers.</p>
+
+  <h4>Colour</h4>
+  <p>Pick two channel colours and use them on every thumbnail so your videos become recognisable in a crowded feed. High contrast against YouTube's interface in both light and dark mode — which rules out pure white and pure black backgrounds. Saturated orange, teal and yellow test best; avoid red, which competes with YouTube's own chrome. Keep to three colours maximum.</p>
+
+  <h4>Fonts and text placement</h4>
+  <p>Three to five words maximum — many strong thumbnails use two. Heavy condensed sans: Anton, Bebas Neue, Montserrat ExtraBold, Archivo Black. Always add a 3–6px stroke or hard drop shadow so text survives any background. Place text on one side, image subject on the other; never centre text over a busy image. Test at 168 × 94 pixels — if you cannot read it at that size, it does not work, because that is how most people see it.</p>
+
+  <h4>Faces without your face</h4>
+  <p>Human faces lift click-through meaningfully, and you can use them without appearing yourself. Options: licensed stock portraits with genuine expressions (Pexels, Unsplash, Adobe Stock); AI-generated faces from Midjourney or Ideogram — disclose if the video implies they are real people; public figures where the video is genuinely about them, which is fair dealing for commentary and criticism; or cropped partial faces, hands and eyes, which carry much of the same effect. The expression matters more than the person: widened eyes, raised brows, open mouth. Neutral faces do nothing.</p>
+
+  <h4>AI thumbnail tools</h4>
+  <ul>
+    <li><strong>Canva</strong> with Magic Studio — background removal, one-click resize, template consistency. The practical default.</li>
+    <li><strong>Photoshop</strong> with generative fill — best for extending backgrounds and removing objects cleanly.</li>
+    <li><strong>Midjourney</strong> — for illustrated or conceptual thumbnails, especially infrastructure and teardowns.</li>
+    <li><strong>Ideogram</strong> — the only image model that reliably renders legible text.</li>
+    <li><strong>Pikzels, Thumbnail AI, ThumbMachine</strong> — purpose-built generators; useful for volume, weak on originality. Use as a starting point, never a final asset.</li>
+    <li><strong>ThumbnailTest / TubeBuddy A/B</strong> — YouTube's native Test &amp; Compare now does three-variant testing for free. Use it on every video from day one.</li>
+  </ul>
+
+  <h3>SEO</h3>
+
+  <p>Search matters enormously for channels #1, #2 and #3, where the viewer arrives with a query. It matters much less for #4 and #5, which live in the suggested feed. Weight your effort accordingly.</p>
+
+  <h4>Titles</h4>
+  <p>Under 60 characters so nothing truncates on mobile. Primary keyword in the first three words. One curiosity element — a number, a contradiction, or an outcome. Never duplicate the thumbnail text.</p>
+
+  <h4>Descriptions</h4>
+  <p>First 150 characters carry SEO weight and appear in search — put the keyword and the promise there. Then 200–400 words of genuine summary containing your secondary keywords naturally. Then chapters, then links, then affiliate disclosure, then a standing block of channel links and disclaimers.</p>
+
+  <h4>Tags, chapters, keywords</h4>
+  <p>Tags are a minor ranking factor now — 8–12 relevant ones, exact keyword first, is sufficient. Chapters matter far more: they generate key-moment results in Google search and materially improve session retention. First chapter must be <code>00:00</code>, minimum three chapters, minimum ten seconds each, descriptive rather than cute.</p>
+
+  <h4>Tools</h4>
+  <ul>
+    <li><strong>VidIQ</strong> — better keyword scoring and competitor tracking. £6–30/mo. Its daily ideas feed is the most useful part.</li>
+    <li><strong>TubeBuddy</strong> — better bulk operations, A/B testing and tag management. £4–30/mo.</li>
+    <li><strong>Google Trends and Keyword Planner</strong> — free, and more reliable than either of the above for genuine volume.</li>
+    <li><strong>Google Search Console</strong> — once your videos rank in web search, this shows you queries the YouTube tools miss entirely.</li>
+    <li><strong>Answer The Public / AlsoAsked</strong> — question-shaped keywords, which is what this content answers.</li>
+  </ul>
+
+  <h4>SEO prompt</h4>
+  <div class="prompt">Here is my finished video script: [PASTE SCRIPT]
+Channel: [NICHE]. Target viewer: [AUDIENCE]. Primary keyword: [KEYWORD].
+
+Produce:
+1. Ten title options under 60 characters. Primary keyword within the first
+   three words. Each must use a different curiosity mechanism (number,
+   contradiction, question, stake, outcome, timeframe, comparison, warning,
+   reveal, list). Mark the one you'd pick and say why in one line.
+2. A description: a 150-character opening containing the keyword and the
+   promise, then 250 words of genuine summary using natural secondary
+   keywords, then a chapter list with timestamps derived from the script.
+3. Twelve tags, exact-match keyword first, ordered by relevance.
+4. Chapter titles that are descriptive rather than clever, minimum ten
+   seconds apart.
+5. Five thumbnail text options of two to four words each, none of which
+   repeat the title.
+6. Three pinned-comment options designed to start a real discussion.
+
+Do not use the words "ultimate", "insane", "secret", "hack" or "you won't
+believe". Do not keyword-stuff — every sentence must read naturally aloud.</div>
+</section>
+
+<!-- ============ TOOL STACK ============ -->
+<section class="major" id="stack">
+  <div class="sec-head">
+    <span class="sec-num">07 / Stack</span>
+    <h2>The complete tool stack</h2>
+    <p class="dek">Free column gets you to a publishable video. Paid column is what a channel earning £3k+/month actually runs. Start free; upgrade the bottleneck, never the whole stack at once.</p>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Job</th><th>Free</th><th>Paid pick</th><th class="num">Cost/mo</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td class="rowlab">Script writing</td><td>Claude free, ChatGPT free</td><td>Claude Pro</td><td class="num">£15</td><td>Long-context structural work and consistent voice across a script</td></tr>
+        <tr><td class="rowlab">Research</td><td>Perplexity free, Google Scholar, ONS, Companies House</td><td>Perplexity Pro</td><td class="num">£16</td><td>Cited sources you can verify; Companies House is free and underused for teardowns</td></tr>
+        <tr><td class="rowlab">Voice</td><td>Azure free tier, your own mic</td><td>ElevenLabs Creator</td><td class="num">£18</td><td>Emotional direction, not flat TTS. Azure once you exceed 20 videos/mo</td></tr>
+        <tr><td class="rowlab">Images</td><td>Unsplash, Pexels, Wikimedia</td><td>Midjourney Basic</td><td class="num">£8</td><td>Illustrative shots you cannot source or license</td></tr>
+        <tr><td class="rowlab">Video generation</td><td>Runway free credits</td><td>Runway or Kling</td><td class="num">£12–25</td><td>Short establishing shots only. Never build a video from it</td></tr>
+        <tr><td class="rowlab">Stock footage</td><td>Pexels, Mixkit, Coverr</td><td>Storyblocks</td><td class="num">£25</td><td>Unlimited downloads, clean commercial licence</td></tr>
+        <tr><td class="rowlab">Editing</td><td>DaVinci Resolve, CapCut</td><td>Premiere Pro</td><td class="num">£20</td><td>Only if hiring editors — the freelance pool is deepest here</td></tr>
+        <tr><td class="rowlab">Screen recording</td><td>OBS Studio</td><td>Screen Studio</td><td class="num">£20</td><td>Automatic zooms and smooth cursor. Transforms channel #1</td></tr>
+        <tr><td class="rowlab">Captions</td><td>CapCut auto, YouTube auto</td><td>Submagic</td><td class="num">£12</td><td>Animated word-level captions; measurably lifts Shorts retention</td></tr>
+        <tr><td class="rowlab">Thumbnails</td><td>Canva free, GIMP, Photopea</td><td>Canva Pro</td><td class="num">£10</td><td>Background removal, brand kit, template consistency</td></tr>
+        <tr><td class="rowlab">Music &amp; SFX</td><td>YouTube Audio Library, Pixabay</td><td>Epidemic Sound</td><td class="num">£12</td><td>Channel-wide licence that prevents Content ID claims</td></tr>
+        <tr><td class="rowlab">Charts</td><td>Datawrapper, Flourish free, Sheets</td><td>Flourish Pro</td><td class="num">£45</td><td>Animated charts. Free tier is fine for a long time</td></tr>
+        <tr><td class="rowlab">SEO</td><td>Google Trends, Keyword Planner</td><td>VidIQ Pro</td><td class="num">£20</td><td>Competitor tracking and keyword scoring</td></tr>
+        <tr><td class="rowlab">Analytics</td><td>YouTube Studio</td><td>YouTube Studio + a sheet</td><td class="num">£0</td><td>Studio is genuinely sufficient. Do not pay for analytics early</td></tr>
+        <tr><td class="rowlab">Project management</td><td>Notion free, Trello</td><td>Notion Plus</td><td class="num">£8</td><td>One board, six columns: idea → research → script → voice → edit → published</td></tr>
+        <tr><td class="rowlab">Automation glue</td><td>Make free tier</td><td>Make Core</td><td class="num">£8</td><td>Connects upload, sheets, notifications, affiliate tracking</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <span class="lab">Realistic monthly spend</span>
+    <p><strong>£0</strong> — DaVinci Resolve, Canva free, Pexels, YouTube Audio Library, Azure free tier, your phone as a microphone. Entirely viable for the first ten videos.<br>
+    <strong>£45/mo</strong> — the working minimum: ElevenLabs, Epidemic Sound, Canva Pro, Midjourney.<br>
+    <strong>£150/mo</strong> — full stack including Storyblocks, VidIQ, Perplexity Pro, Screen Studio.<br>
+    Do not spend above £45/mo until video ten. Almost every tool purchase before that point is procrastination wearing a receipt.</p>
+  </div>
+</section>
+
+<!-- ============ AUTOMATION ============ -->
+<section class="major" id="automation">
+  <div class="sec-head">
+    <span class="sec-num">08 / Pipeline</span>
+    <h2>Automating the production line</h2>
+    <p class="dek">Research to analytics, with the honest boundary marked: what AI should do, what a freelancer should do, and the two steps that must stay yours.</p>
+  </div>
+
+  <div class="risk">
+    <span class="lab">The boundary that keeps the channel alive</span>
+    <p>Automate <strong>production</strong>, never <strong>authorship</strong>. Every step below can be systematised except two: the original insight that makes the video worth watching, and the final editorial pass. A pipeline that runs end to end with no human judgement in it produces exactly the output YouTube terminated thousands of channels for in January. Keep your hands on steps 2 and 10.</p>
+  </div>
+
+  <div class="pipe">
+    <div class="pipe-row"><span class="step">01</span><span class="what"><b>Research &amp; idea selection</b>VidIQ and Google Trends feed a Notion database on a schedule. Perplexity gathers cited sources into the topic row. You pick which ideas survive — automated topic selection is how channels drift into generic.</span><span class="who">AI + you</span></div>
+    <div class="pipe-row"><span class="step">02</span><span class="what"><b>Angle definition</b>Write one sentence: what does this video contain that exists nowhere else? A test you ran, data you assembled, a build you recorded. <strong>Never delegate this step.</strong></span><span class="who">You only</span></div>
+    <div class="pipe-row"><span class="step">03</span><span class="what"><b>Script draft</b>Claude drafts from your angle, notes and sources using the prompt in section 06. Output goes to Google Docs. Then you rewrite it — expect to change 40–60% of the words.</span><span class="who">AI → you</span></div>
+    <div class="pipe-row"><span class="step">04</span><span class="what"><b>Fact verification</b>Every [VERIFY] flag checked against a primary source. Sources logged in the Notion row for your own protection.</span><span class="who">You / VA</span></div>
+    <div class="pipe-row"><span class="step">05</span><span class="what"><b>Voice-over</b>ElevenLabs or Azure via API, triggered by a Make scenario when the script status flips to Approved. Audio lands in a Drive folder named for the video.</span><span class="who">Automated</span></div>
+    <div class="pipe-row"><span class="step">06</span><span class="what"><b>Asset gathering</b>The script's [B-ROLL] and [ON-SCREEN] tags become a shot list automatically. A VA pulls footage from Storyblocks and builds charts in Flourish against that list.</span><span class="who">VA</span></div>
+    <div class="pipe-row"><span class="step">07</span><span class="what"><b>Edit</b>Assembly against the retention structure in section 06. This is the largest single time cost and the first thing to outsource.</span><span class="who">Editor</span></div>
+    <div class="pipe-row"><span class="step">08</span><span class="what"><b>Captions</b>Submagic or CapCut auto-generates, VA corrects proper nouns and figures. Burned in for Shorts, soft subtitles for long-form.</span><span class="who">Automated + VA</span></div>
+    <div class="pipe-row"><span class="step">09</span><span class="what"><b>Thumbnail</b>Three variants from the channel template. Load all three into YouTube's Test &amp; Compare rather than guessing.</span><span class="who">Designer / you</span></div>
+    <div class="pipe-row"><span class="step">10</span><span class="what"><b>Editorial pass</b>Watch it once, all the way through, as a viewer. Cut anything boring. <strong>Never delegate this step.</strong></span><span class="who">You only</span></div>
+    <div class="pipe-row"><span class="step">11</span><span class="what"><b>SEO packaging</b>Title, description, tags, chapters generated from the final script via the section 06 prompt, then edited by hand.</span><span class="who">AI → you</span></div>
+    <div class="pipe-row"><span class="step">12</span><span class="what"><b>Upload &amp; schedule</b>YouTube Data API via Make, or upload manually and schedule. Set the synthetic-content disclosure here if it applies.</span><span class="who">Automated</span></div>
+    <div class="pipe-row"><span class="step">13</span><span class="what"><b>Distribution</b>Shorts cut from the peak moment. Community post 24 hours before. Newsletter on publish day. Repost to LinkedIn or TikTok depending on niche.</span><span class="who">VA</span></div>
+    <div class="pipe-row"><span class="step">14</span><span class="what"><b>Analytics review</b>Studio metrics auto-appended to a sheet weekly. You read the retention graph on every video and write one sentence on what to change.</span><span class="who">Automated + you</span></div>
+  </div>
+
+  <h4>What to outsource, and when</h4>
+  <ol>
+    <li><strong>Editing first</strong>, at roughly £80–250 per long-form video. It is 50–60% of your time and the least dependent on your judgement. Hire from Upwork or a YouTube editor Discord; ask for three faceless samples in your niche.</li>
+    <li><strong>Thumbnails second</strong>, £15–50 each, once you have a proven template to hand over.</li>
+    <li><strong>Asset gathering and captions third</strong>, £6–12/hour via a VA on OnlineJobs.ph or Upwork.</li>
+    <li><strong>Research assistance fourth</strong>, £15–30/hour, once you can specify exactly what you need gathered.</li>
+    <li><strong>Never outsource</strong> the angle, the final edit decision, or the reply to your top ten comments.</li>
+  </ol>
+  <p>Rule of thumb: outsource a step when your channel earns more per hour than the step costs per hour. At £1,500/month and 40 hours of production, your time is worth roughly £9/hour — hire the VA. At £5,000/month, hire the editor.</p>
+</section>
+
+<!-- ============ MONETISATION ============ -->
+<section class="major" id="money">
+  <div class="sec-head">
+    <span class="sec-num">09 / Revenue</span>
+    <h2>Monetisation roadmap</h2>
+    <p class="dek">Nine income lines, the order to switch them on, and what each is worth at five channel sizes.</p>
+  </div>
+
+  <h4>YouTube Partner Program</h4>
+  <p>Two tiers in 2026. <strong>Expanded monetisation</strong> — fan funding only — needs 500 subscribers plus either 3,000 watch hours in twelve months or 3 million Shorts views in 90 days. <strong>Full YPP</strong> with ad revenue needs 1,000 subscribers plus either 4,000 watch hours or 10 million Shorts views in 90 days. Once accepted you must separately accept the <strong>Shorts Monetisation Module</strong> in Studio; views before you accept it earn nothing, and this catches people out constantly. Shorts RPM sits at $0.01–0.07 per thousand, occasionally $0.25 in premium niches — 10 to 100 times below long-form. Treat Shorts as a discovery channel that happens to pay, never as a revenue line.</p>
+
+  <h4>Affiliate marketing</h4>
+  <p>Switch on from video one — it needs no subscriber threshold and it is the fastest path to your first pound. The distinction that matters is <strong>recurring versus one-off</strong>. A software channel sending 40 signups a month to a £99/month tool at 25% recurring builds £990/month that compounds with every additional video. The same effort on Amazon's 3% one-off yields perhaps £60. Prioritise: SaaS recurring, then high-ticket one-off (£50+ per conversion), then course platforms, and only then physical goods. Disclose on screen and in the description every time.</p>
+
+  <h4>Sponsorships</h4>
+  <p>Realistic from 10–15k subscribers, though inbound usually starts around 25k. Pricing is £15–35 per thousand views for consumer niches, £40–90 for B2B and finance. Sell on <em>average views over the last ten videos</em>, never on subscriber count. Take a 60-second integrated read at the 20–25% mark of the video, not a pre-roll. Never accept a sponsor you would not use — one bad integration costs more trust than the fee is worth. Use Passionfroot or a simple rate card and email; agencies take 20–30% and are unnecessary below £5k/month.</p>
+
+  <h4>Digital products</h4>
+  <p>The highest-margin line and available immediately. Sell the artefact the video already demonstrates: the spreadsheet, the template, the checklist, the Notion build, the prompt library. £15–79 price band, Gumroad or Lemon Squeezy for delivery, and expect 0.5–2% of viewers to buy when the product is the literal thing they just watched being used.</p>
+
+  <h4>Courses</h4>
+  <p>Viable from 15–20k engaged subscribers. £199–999. Cohort-based first — it validates demand and you get paid before you build. Convert to self-paced afterwards. Best fit on channels #1 and #3; poor fit on #4 and #5.</p>
+
+  <h4>Memberships</h4>
+  <p>Channel memberships from 1,000 subscribers, or Patreon from day one. £3–8 tiers, early access and behind-the-scenes. Converts at 0.5–2% of subscribers on documentary and explainer channels, considerably less on how-to channels where the free content already solves the problem.</p>
+
+  <h4>Merchandise</h4>
+  <p>Honestly weak for four of these five. It works only where the visual identity is itself the product — infrastructure diagrams and cutaway posters being the obvious case. Print-on-demand through Printful or Fourthwall means no inventory risk, so it costs nothing to test. Do not build a plan around it.</p>
+
+  <h4>Email newsletter</h4>
+  <p>The most undervalued line here and the one to start on <strong>day one</strong>. It is the only audience you own; a channel strike or algorithm shift cannot take it. Beehiiv or Kit, a free lead magnet in every description, and by 50k subscribers a 10–15k-person list in finance or business monetises at £25–60 CPM through ad networks — frequently exceeding the channel's own AdSense.</p>
+
+  <h4>Paid communities</h4>
+  <p>£8–25/month via Skool, Circle or Discord. Strong on finance, career and software where peer accountability has real value. Requires genuine ongoing presence — this is the least passive line on the list, so only open one if you actually want to be there.</p>
+
+  <h3>Monthly income by channel size</h3>
+  <p>Modelled on channel #1, the highest-monetising pick. Multiply by roughly 0.7 for #2 and #3, 0.55 for #4 and #5. The wide ranges are real, not hedging — two channels at identical subscriber counts routinely differ by 5×.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Subscribers</th><th class="num">Views/mo</th><th class="num">AdSense</th><th class="num">Affiliate</th><th class="num">Sponsors</th><th class="num">Products</th><th class="num">Total/mo</th></tr></thead>
+      <tbody>
+        <tr><td class="rowlab">10,000</td><td class="num">60k–110k</td><td class="num">£300–850</td><td class="num">£300–1,500</td><td class="num">£0–500</td><td class="num">£0–500</td><td class="num score">£600–3,300</td></tr>
+        <tr><td class="rowlab">50,000</td><td class="num">400k–650k</td><td class="num">£1,500–3,500</td><td class="num">£1,500–5,000</td><td class="num">£800–2,500</td><td class="num">£500–2,000</td><td class="num score">£4,300–13,000</td></tr>
+        <tr><td class="rowlab">100,000</td><td class="num">800k–1.3M</td><td class="num">£3,000–7,000</td><td class="num">£3,000–10,000</td><td class="num">£2,000–5,000</td><td class="num">£1,500–5,000</td><td class="num score">£9,500–27,000</td></tr>
+        <tr><td class="rowlab">500,000</td><td class="num">3M–5M</td><td class="num">£12,000–28,000</td><td class="num">£8,000–30,000</td><td class="num">£8,000–20,000</td><td class="num">£5,000–20,000</td><td class="num score">£33,000–98,000</td></tr>
+        <tr><td class="rowlab">1,000,000</td><td class="num">6M–10M</td><td class="num">£25,000–55,000</td><td class="num">£15,000–50,000</td><td class="num">£15,000–40,000</td><td class="num">£10,000–40,000</td><td class="num score">£65,000–185,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <span class="lab">Read this before you anchor on those numbers</span>
+    <p>Subscribers do not pay you — <strong>views do</strong>, and the relationship between the two is loose. A 20k-subscriber channel with 400k monthly views out-earns a 200k-subscriber channel doing 150k views, comfortably. Track average views per video over the last ten uploads; it is the only number that predicts revenue. Also note that the affiliate column, not AdSense, is the largest line at every size above 10k — which is the entire argument for niche selection on advertiser value rather than view count.</p>
+  </div>
+</section>
+
+<!-- ============ CALENDAR ============ -->
+<section class="major" id="calendar">
+  <div class="sec-head">
+    <span class="sec-num">10 / Calendar</span>
+    <h2>The first 90 days</h2>
+    <p class="dek">Thirteen weeks, batched into a rhythm you can sustain alongside other work. Roughly 12–18 hours a week in phase one, dropping to 8–12 once batching is working.</p>
+  </div>
+
+  <h4>The weekly rhythm</h4>
+  <p>Batching by task type rather than by video is what makes this survivable. You are not making one video from start to finish; you are doing all the scripting on Monday, all the voicing on Tuesday, and so on.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Day</th><th>Block</th><th class="num">Hours</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr><td class="rowlab">Monday</td><td>Research &amp; script both videos for next week</td><td class="num">3–4</td><td>Two approved scripts</td></tr>
+        <tr><td class="rowlab">Tuesday</td><td>Voice-over both, gather assets, build charts</td><td class="num">2–3</td><td>Audio + shot lists</td></tr>
+        <tr><td class="rowlab">Wednesday</td><td>Edit video A. Publish scheduled video.</td><td class="num">3</td><td>One finished cut</td></tr>
+        <tr><td class="rowlab">Thursday</td><td>Edit video B. Cut four Shorts from the week's peaks.</td><td class="num">3</td><td>One cut + four Shorts</td></tr>
+        <tr><td class="rowlab">Friday</td><td>Thumbnails, SEO packaging, schedule everything</td><td class="num">2</td><td>Next week queued</td></tr>
+        <tr><td class="rowlab">Saturday</td><td>Publish. Reply to every comment for 90 minutes.</td><td class="num">1.5</td><td>Engagement window</td></tr>
+        <tr><td class="rowlab">Sunday</td><td>Analytics review. One sentence per video on what changes.</td><td class="num">1</td><td>Next week's ideas</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Week by week</h4>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th class="num">Week</th><th>Focus</th><th>Uploads</th><th>Milestone</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Channel setup, branding, niche lock, first three scripts. Newsletter live. Affiliate applications submitted.</td><td class="num">0</td><td>Channel exists, three scripts approved</td></tr>
+        <tr><td class="num">2</td><td>Produce videos 1–3. Deliberately over-invest: these set your quality floor.</td><td class="num">2 + 3 Shorts</td><td>First video live</td></tr>
+        <tr><td class="num">3</td><td>Videos 4–5. Establish the thumbnail template. First Test &amp; Compare run.</td><td class="num">2 + 4 Shorts</td><td>Template locked</td></tr>
+        <tr><td class="num">4</td><td>Videos 6–7. First analytics deep-dive: which hook held longest?</td><td class="num">2 + 4 Shorts</td><td class="num">100–500 subs</td></tr>
+        <tr><td class="num">5</td><td>Videos 8–9. Publish the first digital product — even a free one, to test the funnel.</td><td class="num">2 + 4 Shorts</td><td>Product page live</td></tr>
+        <tr><td class="num">6</td><td>Videos 10–11. Community posts twice weekly from here on.</td><td class="num">2 + 4 Shorts</td><td class="num">First £ earned</td></tr>
+        <tr><td class="num">7</td><td>Videos 12–13. Re-cut the thumbnail of your best-performing video and relaunch it.</td><td class="num">2 + 4 Shorts</td><td class="num">500–1,500 subs</td></tr>
+        <tr><td class="num">8</td><td>Videos 14–15. Hire your first editor; hand over one video as a trial.</td><td class="num">2 + 4 Shorts</td><td>Editor onboarded</td></tr>
+        <tr><td class="num">9</td><td>Videos 16–17. Double down hard on whatever format has the best retention.</td><td class="num">2 + 4 Shorts</td><td>Format identified</td></tr>
+        <tr><td class="num">10</td><td>Videos 18–19. Apply to YPP if thresholds met. Build the sponsor rate card.</td><td class="num">2 + 4 Shorts</td><td class="num">YPP applied</td></tr>
+        <tr><td class="num">11</td><td>Video 20. Take a full week to make the best video you have made.</td><td class="num">1 + 4 Shorts</td><td>Flagship published</td></tr>
+        <tr><td class="num">12</td><td>Refresh the titles and thumbnails on videos 1–10 using what you have learned.</td><td class="num">2 + 4 Shorts</td><td>Back catalogue lifted</td></tr>
+        <tr><td class="num">13</td><td>Full 90-day review. Decide: scale, pivot the format, or change the niche.</td><td class="num">2 + 4 Shorts</td><td class="num">1,000–4,000 subs</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Recurring commitments</h4>
+  <ul>
+    <li><strong>Community posts</strong> — twice weekly from week six. Polls outperform everything else; a poll asking which of two topics to cover next both feeds the algorithm and generates your content calendar.</li>
+    <li><strong>Comment replies</strong> — every comment for the first 48 hours of a video's life, without exception, for the whole 90 days. Comment velocity in the first two hours is one of the strongest early distribution signals available to you.</li>
+    <li><strong>Analytics review</strong> — Sunday, one hour. Look at exactly three things: click-through rate on the thumbnail, the shape of the retention curve in the first 30 seconds, and average view duration as a percentage. Ignore everything else until month four.</li>
+    <li><strong>Monthly audit</strong> — last Sunday of each month. Rank all videos by views, find what the top three share, and make more of that.</li>
+  </ul>
+
+  <div class="note">
+    <span class="lab">Expect this</span>
+    <p>Videos 1–10 will underperform, and that is the design, not a failure. Almost no faceless channel finds its format before video 15. The 90-day plan is built so that you are still publishing at week 12 when the compounding usually starts. The single most common cause of failure is quitting between video 8 and video 20.</p>
+  </div>
+</section>
+
+<!-- ============ RISK ============ -->
+<section class="major" id="risk">
+  <div class="sec-head">
+    <span class="sec-num">11 / Risk</span>
+    <h2>How these channels fail</h2>
+    <p class="dek">Failure modes shared by all five, then the specific exposure of each.</p>
+  </div>
+
+  <h4>Why faceless channels fail</h4>
+  <ol>
+    <li><strong>Quitting at video 8–20</strong> — the dominant cause by a wide margin. Growth is not linear; it steps.</li>
+    <li><strong>Niche drift</strong> — chasing whatever went viral last week until the channel has no identifiable audience and the algorithm cannot classify it.</li>
+    <li><strong>Optimising the wrong thing</strong> — six hours on an edit and eight minutes on the title. The title and thumbnail determine whether the edit is ever seen.</li>
+    <li><strong>No original input</strong> — the video is a rearrangement of the top three Google results. Fails on retention before it fails on policy.</li>
+    <li><strong>Volume over quality</strong> — the explicit trigger for the 2026 enforcement wave, and it no longer works even when it is not penalised.</li>
+    <li><strong>Building only on AdSense</strong> — a channel with one income line is one policy change from zero.</li>
+  </ol>
+
+  <h4>Common mistakes</h4>
+  <ul>
+    <li>Branded intro sequences. They cost 10–15% of viewers and gain nothing.</li>
+    <li>Flat text-to-speech with no emotional direction — the clearest audible marker of a low-effort channel.</li>
+    <li>Buying tools before publishing anything.</li>
+    <li>Thumbnails with more than five words, or text that repeats the title.</li>
+    <li>Ignoring the first 30 seconds of the retention graph, which is where nearly all correctable loss occurs.</li>
+    <li>Publishing at inconsistent times, which suppresses the notification-driven first-hour surge.</li>
+    <li>Not collecting emails from day one.</li>
+  </ul>
+
+  <h4>Copyright and fair dealing</h4>
+  <p>Content ID claims are automated and generally cost you revenue rather than the video. Manual copyright strikes are the serious ones: three within 90 days and the channel is removed. The practical protections are simple — use one licensed music library channel-wide, source footage only from libraries whose licence you have actually read, and treat everything on Google Images as unlicensed.</p>
+  <p>UK <strong>fair dealing</strong> is narrower than US fair use. It permits criticism, review, quotation, news reporting, and parody or pastiche — but only where the use is proportionate, the source is acknowledged, and the work is already publicly available. There is no general transformative-use defence in UK law. In practice: use short clips, always add substantial commentary over them, never let a clip run without your narration on top, and never use a clip because it looks good rather than because you are discussing it. If your video would still make sense with the clip removed, the clip is decoration and is not protected.</p>
+
+  <h4>AI content policy</h4>
+  <p>AI-generated and AI-assisted content is monetisable. The requirements are that the content offers original value, is not mass-produced or repetitive, and that you toggle the <strong>altered or synthetic content</strong> disclosure in Studio where the material realistically depicts events or people. Enforcement runs on three strikes: warning, then 90-day suspension from YPP, then permanent removal. The distinction YouTube is drawing is between AI as a production tool and AI as the author. Stay on the tool side.</p>
+
+  <h4>Monetisation risk</h4>
+  <p>Reused-content rejections at the YPP review stage are the most common blocker, and they are a human review, not an algorithm — original narration over licensed footage passes; narration over someone else's video does not. Beyond that: limited ads on anything touching controversy, demonetisation on medical or crisis topics, and payment holds if AdSense tax information is incomplete. Complete your AdSense tax forms the day you are accepted.</p>
+
+  <h3>Niche-specific exposure</h3>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Channel</th><th>Principal risk</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="rowlab">01 Software Systems</td>
+          <td>Tool churn — a product you built ten videos around gets acquired, repriced or discontinued. Affiliate programmes change terms unilaterally. Screen recordings date within 18 months as interfaces change.</td>
+          <td>Cover categories and workflows, not single products. Never let one affiliate exceed 30% of income. Re-record your top five tutorials annually — the refresh usually outperforms the original.</td>
+        </tr>
+        <tr>
+          <td class="rowlab">02 UK Money</td>
+          <td>The heaviest regulatory exposure of the five. FCA financial promotion rules apply to affiliate links for regulated products. YMYL scrutiny means factual errors get punished hard by both the algorithm and the audience. Tax rules change every Budget, dating your library.</td>
+          <td>Education never advice, stated explicitly and repeatedly. Date-stamp every video referencing a tax year. Verify against HMRC and gov.uk primary sources only. Take advice on your own affiliate arrangements before promoting any regulated product.</td>
+        </tr>
+        <tr>
+          <td class="rowlab">03 Career</td>
+          <td>Salary data ages fast and is easy to get wrong. Sector-specific hiring downturns can remove an audience segment overnight. Reputational damage if advice demonstrably fails people.</td>
+          <td>Cite ONS, Glassdoor and Levels.fyi with dates on screen. Spread across 15+ role families so no single sector collapse hurts. Publish ranges, never single figures.</td>
+        </tr>
+        <tr>
+          <td class="rowlab">04 Teardowns</td>
+          <td>The highest copyright exposure — archival footage, logos, adverts and news clips are the format's raw material. Defamation risk when covering live companies and named individuals. Production cost per video is high enough that a run of flops genuinely hurts.</td>
+          <td>Commentary over every clip without exception, short durations, sources named on screen. Stick to documented, reported facts and attribute them; never speculate about a named person's conduct. Keep a research file for every video.</td>
+        </tr>
+        <tr>
+          <td class="rowlab">05 Infrastructure</td>
+          <td>Lowest earning per view of the five, so it needs the most scale to pay. Technical errors attract a genuinely expert and vocal audience. Heavy reliance on a small number of sponsors in the education bracket.</td>
+          <td>Have a subject expert review scripts on complex topics — £50 well spent. Correct errors in a pinned comment fast and publicly. Diversify sponsors early; never let one exceed a third of revenue.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ RANKING ============ -->
+<section class="major" id="ranking">
+  <div class="sec-head">
+    <span class="sec-num">12 / Scoring</span>
+    <h2>Ranked, strongest to weakest</h2>
+    <p class="dek">Each criterion scored out of 10. Competition scores <em>inversely</em> — 10 means the field is wide open. The overall score is weighted, not an average: profitability, affiliate depth and RPM carry double weight, because those are what actually produce income within a year.</p>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr>
+          <th>Criterion</th>
+          <th class="num">01 Software</th>
+          <th class="num">02 UK Money</th>
+          <th class="num">03 Career</th>
+          <th class="num">04 Teardowns</th>
+          <th class="num">05 Infra</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="rowlab">Profitability</td><td class="num">10</td><td class="num">9</td><td class="num">8</td><td class="num">8</td><td class="num">6</td></tr>
+        <tr><td class="rowlab">Ease of creation</td><td class="num">9</td><td class="num">8</td><td class="num">8</td><td class="num">4</td><td class="num">4</td></tr>
+        <tr><td class="rowlab">Competition (open field)</td><td class="num">7</td><td class="num">6</td><td class="num">7</td><td class="num">5</td><td class="num">6</td></tr>
+        <tr><td class="rowlab">Growth speed</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">6</td><td class="num">7</td></tr>
+        <tr><td class="rowlab">Evergreen potential</td><td class="num">7</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">10</td></tr>
+        <tr><td class="rowlab">Automation potential</td><td class="num">7</td><td class="num">8</td><td class="num">8</td><td class="num">4</td><td class="num">4</td></tr>
+        <tr><td class="rowlab">Viral potential</td><td class="num">6</td><td class="num">7</td><td class="num">7</td><td class="num">10</td><td class="num">9</td></tr>
+        <tr><td class="rowlab">AdSense RPM</td><td class="num">10</td><td class="num">9</td><td class="num">7</td><td class="num">7</td><td class="num">6</td></tr>
+        <tr><td class="rowlab">Affiliate opportunity</td><td class="num">10</td><td class="num">8</td><td class="num">7</td><td class="num">4</td><td class="num">3</td></tr>
+        <tr><td class="rowlab"><strong>Overall / 100</strong></td><td class="num score">88</td><td class="num score">84</td><td class="num score">79</td><td class="num score">74</td><td class="num score">70</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Reading the table</h4>
+  <p><strong>Software Systems wins</strong> on the two things that matter most in a twelve-month window — advertiser RPM and recurring affiliate depth — while being the easiest of the five to produce and the most structurally immune to the inauthentic-content policy. Its weaknesses are real but survivable: it will not go viral often, and tool churn means active maintenance of the back catalogue.</p>
+  <p><strong>UK Money</strong> is a close second and would rank first for someone comfortable with the regulatory overhead. It has better evergreen properties and a larger addressable audience; it loses on affiliate ceiling and on the FCA compliance burden, which is a genuine ongoing cost.</p>
+  <p><strong>Career</strong> is the safest pick and the best fit for someone who wants low risk and high automation. It has the widest open long-tail of the five and the lowest downside, but a lower ceiling.</p>
+  <p><strong>Teardowns and Infrastructure</strong> are the two with the highest ceilings and the worst economics per hour worked. Both rank lower here principally because the question was earning potential over three to five months, and both take five to nine months to reach YPP. Over a five-year horizon, Infrastructure's library value would likely move it up two places.</p>
+</section>
+
+<!-- ============ LAUNCH ============ -->
+<section class="major" id="launch">
+  <div class="sec-head">
+    <span class="sec-num">13 / Launch</span>
+    <h2>Launching channel #1</h2>
+    <p class="dek">Software Systems for Small Business — from nothing to twenty published videos.</p>
+  </div>
+
+  <h4>Week 1 checklist</h4>
+  <ol>
+    <li><strong>Pick the sub-angle.</strong> Not "business software" — too broad. Pick one: automation for agencies, CRM and sales systems for solo consultants, or AI tooling for small e-commerce. Narrow enough to own in six months.</li>
+    <li><strong>Create the channel.</strong> A separate Google account, a name that survives a pivot within the sub-angle, a 2048×1152 banner, a handle you also claim on X, LinkedIn and TikTok.</li>
+    <li><strong>Write the channel description</strong> around the search terms your audience uses, not the terms you would use.</li>
+    <li><strong>Set up the newsletter</strong> on Beehiiv with one lead magnet — the template from your first video. Day one, not later.</li>
+    <li><strong>Apply to 10–15 affiliate programmes.</strong> Approval takes one to three weeks, so this must happen in week one. Prioritise recurring: Notion, Airtable, Make, ClickUp, Monday, Fathom, Descript, Framer.</li>
+    <li><strong>Build the visual system.</strong> One thumbnail template, one icon set, one font pairing, two colours, one Resolve project template. Never rebuild these.</li>
+    <li><strong>Write scripts 1–3.</strong> Record a 60-second test voice-over and listen to it critically before committing to a voice.</li>
+    <li><strong>Set up Notion</strong> with six columns: idea, research, script, voice, edit, published.</li>
+  </ol>
+
+  <h4>Software to install</h4>
+  <p>DaVinci Resolve (free) &middot; OBS Studio (free) &middot; Canva (free tier) &middot; Audacity (free) &middot; Notion (free) &middot; Google Docs &middot; ElevenLabs (browser) &middot; Beehiiv (browser). Nothing else in week one.</p>
+
+  <h4>Equipment</h4>
+  <p>Strictly none is required — this channel can be made with a laptop and an AI voice. If you narrate yourself, the entire list is a <strong>Samson Q2U at £70</strong>, a <strong>£15 pop filter</strong>, and a cupboard of clothes as your acoustic treatment. That is genuinely the whole kit. A second monitor is the only other purchase that meaningfully improves output, and it can wait until month three.</p>
+
+  <h4>The first 20 videos, in order</h4>
+  <p>Sequenced deliberately: search-led videos first to establish topical authority, then broader hooks once the channel has a signal to work with.</p>
+  <div class="ideas"><ol>
+    <li>How to choose business software without wasting money</li>
+    <li>Notion for business: the complete build from an empty workspace</li>
+    <li>The 12 processes worth automating first, in order</li>
+    <li>CRM setup from scratch, start to finish</li>
+    <li>Zapier and Make for people who don't code</li>
+    <li>The £47/month stack that replaced a four-person ops team</li>
+    <li>Client onboarding: the complete system</li>
+    <li>Airtable vs Notion vs a spreadsheet, tested on real company data</li>
+    <li>I automated an entire client onboarding process. Zero code.</li>
+    <li>Invoicing and cashflow tracking end to end</li>
+    <li>Why 90% of small businesses pay for software they open twice a year</li>
+    <li>How to write an SOP your team will actually follow</li>
+    <li>The Zapier alternative that cut my automation bill by 80%</li>
+    <li>Building a client portal for £0</li>
+    <li>I audited 50 small-business tool stacks. Three mistakes every time.</li>
+    <li>Testing eight AI note-takers on the same meeting</li>
+    <li>The exact stack a solo founder needs to reach £100k</li>
+    <li>How to migrate platforms without losing data</li>
+    <li>The automation that saved 11 hours a week, built live</li>
+    <li>I rebuilt a £2M agency's back office in six hours <em>(flagship — take a full week)</em></li>
+  </ol></div>
+
+  <h4>Budget options</h4>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Line</th><th class="num">£0</th><th class="num">£100</th><th class="num">£500</th></tr></thead>
+      <tbody>
+        <tr><td class="rowlab">Voice</td><td>Azure free tier / your phone</td><td>ElevenLabs Creator £18</td><td>ElevenLabs Pro £80</td></tr>
+        <tr><td class="rowlab">Microphone</td><td>Phone earbuds</td><td>Samson Q2U £70</td><td>Rode PodMic + interface £220</td></tr>
+        <tr><td class="rowlab">Editing</td><td>DaVinci Resolve</td><td>DaVinci Resolve</td><td>Resolve + Screen Studio £20</td></tr>
+        <tr><td class="rowlab">Music</td><td>YouTube Audio Library</td><td>Epidemic Sound £12</td><td>Epidemic Sound £12</td></tr>
+        <tr><td class="rowlab">Thumbnails</td><td>Canva free</td><td>Canva Pro £10</td><td>Canva Pro + freelance designer £150</td></tr>
+        <tr><td class="rowlab">SEO</td><td>Google Trends</td><td>Google Trends</td><td>VidIQ Pro £20</td></tr>
+        <tr><td class="rowlab">Editing help</td><td>—</td><td>—</td><td>One video outsourced £120</td></tr>
+        <tr><td class="rowlab"><strong>Viable?</strong></td><td><strong>Yes</strong> — genuinely</td><td><strong>Yes</strong> — the sweet spot</td><td><strong>Yes</strong> — buys ~10 hrs/month back</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>The £100 tier is the right answer for almost everyone. The gap between £0 and £100 is a real quality jump; the gap between £100 and £500 buys time, not quality, and time only becomes the constraint once the channel is working.</p>
+
+  <h4>KPIs for the first 90 days</h4>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Metric</th><th class="num">Day 30</th><th class="num">Day 60</th><th class="num">Day 90</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td class="rowlab">Videos published</td><td class="num">7</td><td class="num">14</td><td class="num">20</td><td>Consistency is the only input you fully control</td></tr>
+        <tr><td class="rowlab">Click-through rate</td><td class="num">3%+</td><td class="num">4%+</td><td class="num">5%+</td><td>Diagnoses title and thumbnail. Below 3% means nobody clicks, regardless of quality</td></tr>
+        <tr><td class="rowlab">Avg view duration</td><td class="num">35%+</td><td class="num">40%+</td><td class="num">45%+</td><td>The strongest single predictor of distribution</td></tr>
+        <tr><td class="rowlab">30-second retention</td><td class="num">65%+</td><td class="num">70%+</td><td class="num">75%+</td><td>Where nearly all correctable loss happens</td></tr>
+        <tr><td class="rowlab">Subscribers</td><td class="num">100–400</td><td class="num">400–1,200</td><td class="num">1,000–4,000</td><td>A lagging indicator. Do not optimise for it</td></tr>
+        <tr><td class="rowlab">Watch hours</td><td class="num">200</td><td class="num">1,200</td><td class="num">4,000</td><td>The actual YPP gate</td></tr>
+        <tr><td class="rowlab">Email subscribers</td><td class="num">50</td><td class="num">200</td><td class="num">600</td><td>The only audience you own</td></tr>
+        <tr><td class="rowlab">Affiliate revenue</td><td class="num">£0–50</td><td class="num">£50–300</td><td class="num">£200–900</td><td>Proves the model before YPP arrives</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <span class="lab">If you take one thing from this document</span>
+    <p>Pick channel #1, publish twenty videos in ninety days, and make sure every single one of them contains something that could only have come from you actually doing the work. That constraint — not the tools, not the schedule, not the thumbnails — is what separates the channels that compound from the ones that get terminated in the next enforcement wave.</p>
+  </div>
+</section>
+
+<div class="footer">
+  <p>Figures are planning estimates drawn from published 2026 CPM and RPM benchmarks and reasoned ranges, not guarantees. CPM data varies widely by source and by month; treat every number here as an order of magnitude to plan against, and replace it with your own analytics as soon as you have thirty days of them. Financial, regulatory and tax content in section 02 requires you to take your own professional advice before publishing.</p>
+</div>
+
+</main>
+</div>
+</div>
